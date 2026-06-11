@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0B1020">
+<title>ParkMate — Never lose your car again</title>
+<style>
+/* ============================================================
+   PARKMATE · Design System
+   Liquid glass · layered depth · living background
+   ============================================================ */
+:root{
+  --bg0:#0B1020;
+  --bg1:#111827;
+  --accent:#4F8CFF;
+  --cyan:#00F5FF;
+  --ok:#00E676;
+  --warn:#FFB547;
+  --danger:#FF5C7A;
+  --glass:rgba(255,255,255,.08);
+  --glass-2:rgba(255,255,255,.12);
+  --glass-3:rgba(255,255,255,.16);
+  --stroke:rgba(255,255,255,.13);
+  --stroke-hi:rgba(255,255,255,.28);
+  --txt:#F4F7FF;
+  --txt-2:rgba(238,243,255,.72);
+  --txt-3:rgba(238,243,255,.50);
+  --r-lg:28px;
+  --r-md:24px;
+  --r-sm:18px;
+  --blur:saturate(160%) blur(34px);
+  --shadow-soft:0 18px 50px -12px rgba(2,6,23,.65);
+  --shadow-deep:0 30px 80px -18px rgba(2,6,23,.85);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI Variable","Segoe UI",Roboto,Inter,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:var(--font);
+  background:radial-gradient(120% 90% at 70% -10%,#15203c 0%,var(--bg0) 55%,#070b16 100%);
+  color:var(--txt);
+  display:flex;align-items:center;justify-content:center;
+  min-height:100dvh;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input{font-family:inherit}
+::selection{background:rgba(79,140,255,.35)}
+
+/* ---------- Desktop ambience around the device ---------- */
+.stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100dvh}
+.stage::before,.stage::after{
+  content:"";position:absolute;border-radius:50%;filter:blur(110px);opacity:.5;pointer-events:none;
+}
+.stage::before{width:560px;height:560px;left:8%;top:-12%;background:radial-gradient(circle,#21407e,transparent 70%)}
+.stage::after{width:480px;height:480px;right:6%;bottom:-14%;background:radial-gradient(circle,rgba(0,245,255,.14),transparent 70%)}
+
+/* ---------- Phone ---------- */
+.phone{
+  position:relative;
+  width:min(390px,100vw);
+  height:min(844px,100dvh);
+  background:linear-gradient(165deg,#0d1428 0%,var(--bg0) 40%,#0a0f1d 100%);
+  overflow:hidden;
+  border-radius:50px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.07),0 60px 120px -30px rgba(0,0,0,.9),0 0 90px -20px rgba(79,140,255,.22);
+  isolation:isolate;
+}
+@media (max-width:480px),(max-height:860px){
+  .phone{border-radius:0;width:100vw;height:100dvh;box-shadow:none}
+}
+
+/* ---------- Living background ---------- */
+.bgfx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform;transition:transform 1.2s var(--ease)}
+.blob.b1{width:340px;height:340px;top:-110px;left:-90px;background:radial-gradient(circle at 35% 35%,rgba(79,140,255,.55),rgba(79,140,255,0) 70%);animation:drift1 16s ease-in-out infinite alternate}
+.blob.b2{width:300px;height:300px;top:32%;right:-130px;background:radial-gradient(circle at 40% 40%,rgba(0,245,255,.28),rgba(0,245,255,0) 70%);animation:drift2 21s ease-in-out infinite alternate}
+.blob.b3{width:380px;height:380px;bottom:-150px;left:-60px;background:radial-gradient(circle at 50% 40%,rgba(94,64,255,.35),rgba(94,64,255,0) 70%);animation:drift3 19s ease-in-out infinite alternate}
+.blob.b4{width:180px;height:180px;top:54%;left:30%;background:radial-gradient(circle,rgba(0,230,118,.14),transparent 70%);animation:drift1 24s ease-in-out infinite alternate-reverse}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,38px) scale(1.12)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1)}to{transform:translate(-52px,-30px) scale(1.08)}}
+@keyframes drift3{from{transform:translate(0,0) scale(1)}to{transform:translate(34px,-44px) scale(1.15)}}
+#particles{position:absolute;inset:0;width:100%;height:100%}
+.sheen{
+  position:absolute;inset:-40%;z-index:0;pointer-events:none;mix-blend-mode:overlay;opacity:.5;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.075) 50%,transparent 58%);
+  animation:sheen 9s var(--ease) infinite;
+}
+@keyframes sheen{0%,55%{transform:translateX(-45%) }100%{transform:translateX(45%)}}
+
+/* ---------- Status bar ---------- */
+.statusbar{
+  position:absolute;top:0;left:0;right:0;z-index:40;height:50px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 26px 0;font-size:14.5px;font-weight:600;letter-spacing:.2px;
+  pointer-events:none;
+}
+.statusbar .sicons{display:flex;gap:6px;align-items:center;opacity:.92}
+
+/* ---------- Views ---------- */
+.view{
+  position:absolute;inset:0;z-index:2;
+  padding:62px 20px 130px;
+  overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;
+  opacity:0;pointer-events:none;
+  transform:translateY(16px) scale(.98);
+  transition:opacity .45s var(--ease),transform .55s var(--ease);
+}
+.view::-webkit-scrollbar{display:none}
+.view.active{opacity:1;pointer-events:auto;transform:none}
+.view.leaving{opacity:0;transform:translateY(-10px) scale(.985)}
+
+/* ---------- Glass primitives ---------- */
+.card{
+  position:relative;
+  background:var(--glass);
+  border:1px solid var(--stroke);
+  border-radius:var(--r-lg);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  box-shadow:var(--shadow-soft),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .45s var(--spring),box-shadow .45s var(--ease),border-color .3s;
+}
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.02) 28%,transparent 55%);
+}
+.card.lift:active{transform:scale(.975)}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--txt-3)}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--stroke);
+  font-size:12.5px;font-weight:600;color:var(--txt-2);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  transition:all .3s var(--ease);white-space:nowrap;
+}
+.chip.on{background:linear-gradient(135deg,rgba(79,140,255,.32),rgba(0,245,255,.16));border-color:rgba(120,170,255,.5);color:var(--txt);box-shadow:0 6px 18px -6px rgba(79,140,255,.5)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulseDot 2.2s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* ---------- Primary buttons ---------- */
+.btn{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:17px 22px;border-radius:24px;
+  font-size:16px;font-weight:700;letter-spacing:.2px;overflow:hidden;
+  transition:transform .35s var(--spring),box-shadow .35s var(--ease);
+}
+.btn:active{transform:scale(.96)}
+.btn.primary{
+  color:#fff;
+  background:linear-gradient(135deg,#5e96ff 0%,#3f7bf0 55%,#2fc6e8 130%);
+  box-shadow:0 14px 34px -8px rgba(79,140,255,.55),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -8px 18px rgba(8,20,60,.25);
+}
+/* motion is reserved for interaction — no ambient animation on controls */
+.btn.ghost{
+  background:var(--glass);border:1px solid var(--stroke);color:var(--txt-2);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+}
+.btn.ghost:active{background:var(--glass-2)}
+
+/* ---------- Screen headers ---------- */
+.shead{display:flex;align-items:flex-end;justify-content:space-between;margin:8px 2px 20px}
+.shead h1{font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.05}
+.shead p{margin-top:5px;font-size:13.5px;color:var(--txt-2)}
+.iconbtn{
+  width:44px;height:44px;border-radius:16px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--glass);border:1px solid var(--stroke);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  transition:transform .35s var(--spring),background .3s;
+}
+.iconbtn:active{transform:scale(.88)}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+.home-top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 18px}
+.greet small{display:block;font-size:13px;color:var(--txt-2);font-weight:500;margin-bottom:3px}
+.greet h1{font-size:27px;font-weight:800;letter-spacing:-.7px}
+.greet h1 em{font-style:normal}
+.avatar{
+  width:48px;height:48px;border-radius:18px;flex:none;position:relative;
+  background:linear-gradient(140deg,#5e96ff,#7a5cff);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:18px;
+  box-shadow:0 10px 24px -6px rgba(79,140,255,.5),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.avatar::after{content:"";position:absolute;right:-2px;top:-2px;width:13px;height:13px;border-radius:50%;background:var(--ok);border:2.5px solid #0d1428}
+
+/* weather pill — intentionally offset, not centered */
+.weather{
+  display:flex;align-items:center;gap:10px;width:max-content;
+  margin:0 2px 14px auto;padding:9px 16px 9px 12px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--stroke);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  font-size:13px;font-weight:600;color:var(--txt-2);
+}
+.weather b{color:var(--txt);font-size:15px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* vehicle status card */
+.vcard{padding:20px 22px 0;overflow:hidden;margin-bottom:16px}
+.vcard .vrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.vcard h2{font-size:19px;font-weight:800;letter-spacing:-.3px;margin:7px 0 3px}
+.vcard .loc{font-size:13.5px;color:var(--txt-2);display:flex;align-items:center;gap:6px}
+.vcard .ago{font-size:12px;color:var(--txt-3);margin-top:5px}
+.vstatus{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;background:rgba(0,230,118,.12);border:1px solid rgba(0,230,118,.32);color:#7CFFB2}
+.car-stage{position:relative;height:128px;margin:6px -22px 0}
+.car-stage svg{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:316px}
+.car-glow{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:240px;height:26px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,245,255,.3),transparent 70%);filter:blur(10px);animation:glowPulse 4s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.65;transform:translateX(-50%) scaleX(1)}50%{opacity:1;transform:translateX(-50%) scaleX(1.1)}}
+
+/* ---- THE ORB ---- */
+.orb-zone{position:relative;display:flex;flex-direction:column;align-items:center;margin:26px 0 10px;z-index:3}
+.orb-rings{position:absolute;top:50%;left:50%;width:0;height:0;pointer-events:none}
+.ring{position:absolute;top:0;left:0;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid rgba(0,245,255,.4);animation:radar 3.2s var(--ease) infinite}
+.ring.r2{animation-delay:1.07s}.ring.r3{animation-delay:2.14s}
+@keyframes radar{
+  0%{width:160px;height:160px;opacity:0}
+  18%{opacity:.7}
+  100%{width:330px;height:330px;opacity:0;border-color:rgba(79,140,255,.0)}
+}
+.orb{
+  position:relative;width:168px;height:168px;border-radius:50%;flex:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  background:
+    radial-gradient(circle at 32% 26%,rgba(255,255,255,.36),rgba(255,255,255,0) 42%),
+    radial-gradient(circle at 70% 80%,rgba(0,245,255,.34),rgba(0,245,255,0) 55%),
+    linear-gradient(150deg,rgba(94,150,255,.85),rgba(47,86,210,.9) 60%,rgba(28,46,120,.95));
+  border:1px solid rgba(170,205,255,.45);
+  box-shadow:
+    0 26px 60px -12px rgba(63,123,240,.6),
+    0 0 60px -8px rgba(0,245,255,.32),
+    inset 0 2px 6px rgba(255,255,255,.45),
+    inset 0 -18px 32px rgba(6,16,52,.5);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:transform .5s var(--spring),box-shadow .5s var(--ease);
+  animation:orbFloat 5.4s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes orbFloat{0%,100%{transform:translateY(0) }50%{transform:translateY(-5px)}}
+.orb:active{transform:scale(.93)!important}
+.orb::before{content:"";position:absolute;top:10px;left:22px;right:46px;height:46px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0));filter:blur(4px);pointer-events:none}
+.orb .o-ic{filter:drop-shadow(0 3px 8px rgba(7,20,60,.4))}
+.orb .o-txt{font-size:17px;font-weight:700;letter-spacing:-.2px;color:#fff;text-shadow:0 1px 6px rgba(7,20,60,.5)}
+.orb-hint{margin-top:16px;font-size:12.5px;color:var(--txt-3);font-weight:600;letter-spacing:.3px}
+.orb.saving{animation:orbSave .9s var(--spring) forwards}
+@keyframes orbSave{0%{transform:scale(1)}35%{transform:scale(.82)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.orb-ripple{position:absolute;top:50%;left:50%;width:168px;height:168px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid rgba(0,230,118,.7);pointer-events:none;animation:ripple .9s var(--ease) forwards}
+@keyframes ripple{to{width:420px;height:420px;opacity:0}}
+
+/* ---- widget cluster (asymmetric) ---- */
+.wgrid{display:grid;grid-template-columns:1.18fr .95fr;gap:14px;margin-top:20px}
+.widget{padding:17px 18px;border-radius:var(--r-md)}
+.widget .wt{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--txt-3);margin-bottom:10px}
+.widget .big{font-size:25px;font-weight:800;letter-spacing:-.6px;line-height:1;font-variant-numeric:tabular-nums}
+.widget .big small{font-size:13px;font-weight:600;color:var(--txt-2);letter-spacing:0;margin-left:3px}
+.widget .sub{font-size:12px;color:var(--txt-2);margin-top:6px}
+.widget.timer{transform:translateY(10px);display:flex;gap:14px;align-items:center} /* asymmetry via rhythm, not rotation */
+.tring{position:relative;width:62px;height:62px;flex:none}
+.tring svg{transform:rotate(-90deg)}
+.tring .tlabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--cyan)}
+.timer .big{font-size:19px;letter-spacing:-.4px;line-height:1.15}
+.timer.warn .big,.timer.warn .tlabel{color:var(--warn)}
+
+/* recent strip */
+.recent{margin-top:18px;padding:18px}
+.recent .rhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.recent .rhead b{font-size:15px;font-weight:800;letter-spacing:-.2px}
+.recent .seeall{font-size:12.5px;font-weight:700;color:#8db4ff}
+.rrow{display:flex;align-items:center;gap:13px;padding:10px 4px;border-radius:16px;transition:background .25s}
+.rrow:active{background:rgba(255,255,255,.05)}
+.rrow + .rrow{border-top:1px solid rgba(255,255,255,.06)}
+.rpin{width:40px;height:40px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,rgba(79,140,255,.25),rgba(0,245,255,.1));border:1px solid rgba(120,170,255,.25)}
+.rrow .rt{flex:1;min-width:0}
+.rrow .rt b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrow .rt span{font-size:12px;color:var(--txt-3)}
+.rrow .rd{font-size:12px;font-weight:700;color:var(--txt-2);text-align:right;white-space:nowrap}
+
+/* smart-detect toast */
+.detect{
+  position:absolute;left:16px;right:16px;top:60px;z-index:60;
+  display:flex;align-items:center;gap:13px;padding:15px 16px;
+  border-radius:24px;background:rgba(20,28,52,.78);
+  border:1px solid var(--stroke-hi);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  box-shadow:var(--shadow-deep);
+  transform:translateY(-130px);opacity:0;
+  transition:transform .65s var(--spring),opacity .4s;
+}
+.detect.show{transform:none;opacity:1}
+.detect .dt{flex:1}
+.detect .dt b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+.detect .dt span{font-size:12px;color:var(--txt-2)}
+.detect .dyes{min-height:44px;padding:11px 18px;border-radius:15px;font-size:13.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#5e96ff,#3f7bf0);box-shadow:0 8px 20px -6px rgba(79,140,255,.55)}
+.detect .dno{min-height:44px;padding:11px 13px;border-radius:15px;font-size:13.5px;font-weight:700;color:var(--txt-3)}
+
+/* generic toast */
+.toast{
+  position:absolute;left:50%;bottom:118px;z-index:80;transform:translate(-50%,20px) scale(.92);
+  padding:13px 22px;border-radius:999px;white-space:nowrap;
+  background:rgba(16,24,46,.85);border:1px solid var(--stroke-hi);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  box-shadow:var(--shadow-deep);
+  font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;
+  transition:all .5s var(--spring);
+  display:flex;align-items:center;gap:9px;
+}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+
+/* ============================================================
+   SAVED SCREEN
+   ============================================================ */
+#saved{display:flex;flex-direction:column}
+.save-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 0 6px}
+.checkwrap{position:relative;width:118px;height:118px;margin-bottom:18px}
+.checkwrap .halo{position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle,rgba(0,230,118,.28),transparent 65%);animation:glowPulse 3s ease-in-out infinite}
+.checkwrap svg circle.cring{stroke-dasharray:307;stroke-dashoffset:307}
+.checkwrap svg path.cmark{stroke-dasharray:60;stroke-dashoffset:60}
+.view.active .checkwrap svg circle.cring{animation:dash 1s var(--ease) .15s forwards}
+.view.active .checkwrap svg path.cmark{animation:dash .55s var(--ease) .85s forwards}
+@keyframes dash{to{stroke-dashoffset:0}}
+.save-hero h1{font-size:25px;font-weight:800;letter-spacing:-.6px}
+.save-hero p{margin-top:7px;font-size:13.5px;color:var(--txt-2);max-width:260px}
+.confetti{position:absolute;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:50}
+
+.spot-card{margin-top:22px;padding:20px}
+.spot-card .addr{display:flex;gap:13px;align-items:flex-start}
+.spot-card .addr .rpin{margin-top:2px}
+.spot-card .addr b{font-size:16.5px;font-weight:800;letter-spacing:-.3px;display:block}
+.spot-card .addr span{font-size:13px;color:var(--txt-2)}
+.spot-meta{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}
+.meta-chip{display:flex;flex-direction:column;gap:2px;padding:11px 15px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--stroke)}
+.meta-chip i{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--txt-3)}
+.meta-chip b{font-size:15px;font-weight:800}
+.meta-chip b.cy{color:var(--cyan)}
+
+.media-row{display:grid;grid-template-columns:1.25fr 1fr;gap:13px;margin-top:14px}
+.photo-card{position:relative;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--stroke);min-height:128px;box-shadow:var(--shadow-soft)}
+.photo-card svg{display:block;width:100%;height:100%}
+.photo-tag{position:absolute;left:11px;bottom:10px;padding:5px 11px;border-radius:999px;background:rgba(8,12,28,.6);border:1px solid var(--stroke);font-size:10.5px;font-weight:700;letter-spacing:.8px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.voice-card{padding:15px 15px 13px;border-radius:var(--r-md);display:flex;flex-direction:column;justify-content:space-between}
+.voice-card .vc-t{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--txt-3)}
+.vplay{display:flex;align-items:center;gap:10px;margin-top:10px}
+.vbtn{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#5e96ff,#3f7bf0);box-shadow:0 8px 18px -6px rgba(79,140,255,.6);transition:transform .3s var(--spring)}
+.vbtn:active{transform:scale(.85)}
+.wave{display:flex;align-items:center;gap:2.5px;height:30px;flex:1}
+.wave i{width:3px;border-radius:3px;background:rgba(141,180,255,.65);height:var(--h,40%);transition:background .3s}
+.voice-card.playing .wave i{animation:waveAnim 1s ease-in-out infinite;animation-delay:calc(var(--i)*.07s);background:var(--cyan)}
+@keyframes waveAnim{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1.25)}}
+.voice-card .vtime{font-size:11px;font-weight:700;color:var(--txt-3)}
+.saved-cta{margin-top:auto;padding-top:22px;display:flex;flex-direction:column;gap:11px}
+
+/* ============================================================
+   FIND SCREEN
+   ============================================================ */
+#find{display:flex;flex-direction:column}
+.compass-zone{position:relative;display:flex;justify-content:center;margin:8px 0 2px}
+.compass-zone .czglow{position:absolute;top:50%;left:50%;width:300px;height:300px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(79,140,255,.16),transparent 65%);pointer-events:none}
+#compassSvg{width:286px;height:286px;filter:drop-shadow(0 24px 50px rgba(2,6,23,.6))}
+#needleG,#dialG{transition:transform .12s linear;transform-origin:150px 150px}
+.find-stats{text-align:center;margin-top:4px}
+.find-stats .dist{font-size:52px;font-weight:800;letter-spacing:-1.6px;line-height:1;color:var(--txt);font-variant-numeric:tabular-nums}
+.find-stats .dist small{font-size:20px;font-weight:600;letter-spacing:0;color:var(--txt-2)}
+.find-stats .dir{margin-top:7px;font-size:13.5px;font-weight:600;color:var(--txt-2);display:flex;align-items:center;justify-content:center;gap:7px}
+.eta-pills{display:flex;justify-content:center;gap:9px;margin-top:15px}
+.nav-card{margin-top:18px;padding:16px 17px;display:flex;align-items:center;gap:13px}
+.nav-card .turn{width:46px;height:46px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,rgba(0,245,255,.22),rgba(79,140,255,.16));border:1px solid rgba(0,245,255,.3)}
+.nav-card b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+.nav-card span{font-size:12px;color:var(--txt-2)}
+.nav-card .live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:1px;color:#7CFFB2}
+.find-actions{margin-top:16px;display:flex;flex-direction:column;gap:11px}
+.maps-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.map-opt{display:flex;flex-direction:column;align-items:center;gap:7px;padding:13px 6px;border-radius:20px;background:var(--glass);border:1px solid var(--stroke);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:11.5px;font-weight:700;color:var(--txt-2);transition:transform .35s var(--spring),background .3s}
+.map-opt:active{transform:scale(.92);background:var(--glass-2)}
+.found-link{margin:16px auto 0;font-size:13px;font-weight:700;color:var(--txt-3);text-decoration:underline;text-underline-offset:4px;display:block}
+
+/* welcome-back overlay */
+.overlay{
+  position:absolute;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+  background:rgba(7,11,24,.6);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  opacity:0;pointer-events:none;transition:opacity .45s var(--ease);
+}
+.overlay.show{opacity:1;pointer-events:auto}
+.ovl-card{
+  width:calc(100% - 56px);max-width:320px;padding:34px 26px 24px;text-align:center;
+  border-radius:34px;background:rgba(22,32,60,.85);border:1px solid var(--stroke-hi);
+  box-shadow:var(--shadow-deep),inset 0 1px 0 rgba(255,255,255,.2);
+  transform:translateY(26px) scale(.92);transition:transform .6s var(--spring);
+}
+.overlay.show .ovl-card{transform:none}
+.ovl-card .big-emoji{font-size:52px;display:block;animation:bounceIn .8s var(--spring)}
+@keyframes bounceIn{0%{transform:scale(.3)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.ovl-card h2{margin-top:13px;font-size:22px;font-weight:800;letter-spacing:-.5px}
+.ovl-card p{margin-top:7px;font-size:13.5px;color:var(--txt-2)}
+.ovl-card .btn{margin-top:22px}
+
+/* ============================================================
+   HISTORY
+   ============================================================ */
+.search{
+  display:flex;align-items:center;gap:11px;padding:14px 17px;border-radius:22px;
+  background:var(--glass);border:1px solid var(--stroke);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  margin-bottom:14px;transition:border-color .3s,box-shadow .3s;
+}
+.search:focus-within{border-color:rgba(120,170,255,.55);box-shadow:0 0 0 4px rgba(79,140,255,.14)}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--txt);font-size:14.5px;font-weight:500}
+.search input::placeholder{color:var(--txt-3)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none;margin:0 -2px}
+.filters::-webkit-scrollbar{display:none}
+.dgroup{margin:8px 4px 10px;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--txt-3);display:flex;align-items:center;gap:12px}
+.dgroup::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.12),transparent)}
+.hcard{display:flex;gap:14px;padding:16px;margin-bottom:11px;border-radius:var(--r-md);cursor:pointer}
+.hthumb{width:56px;height:56px;border-radius:18px;flex:none;overflow:hidden;border:1px solid var(--stroke);position:relative}
+.hthumb svg{display:block;width:100%;height:100%}
+.hbody{flex:1;min-width:0}
+.hbody b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbody .hmeta{font-size:12px;color:var(--txt-2);margin-top:3px}
+.hbody .htags{display:flex;gap:6px;margin-top:8px}
+.htag{padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid var(--stroke);color:var(--txt-2)}
+.htag.veh{background:rgba(79,140,255,.14);border-color:rgba(79,140,255,.3);color:#a9c6ff}
+.hdur{text-align:right;flex:none}
+.hdur b{font-size:14px;font-weight:800;color:var(--txt)}
+.hdur span{display:block;font-size:11px;color:var(--txt-3);margin-top:2px}
+
+/* empty state */
+.empty{display:none;flex-direction:column;align-items:center;text-align:center;padding:44px 30px 30px}
+.empty.show{display:flex}
+.empty svg{margin-bottom:6px;animation:floaty 5s ease-in-out infinite}
+.empty h3{font-size:18px;font-weight:800;letter-spacing:-.3px;margin-top:14px}
+.empty p{font-size:13px;color:var(--txt-2);margin-top:7px;max-width:230px}
+
+/* ============================================================
+   VEHICLES
+   ============================================================ */
+.vehicle-card{padding:19px 20px;margin-bottom:13px;overflow:hidden}
+.vehicle-card .vc-top{display:flex;align-items:center;gap:15px}
+.vart{width:74px;height:58px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:20px;background:linear-gradient(145deg,rgba(79,140,255,.18),rgba(0,245,255,.07));border:1px solid rgba(120,170,255,.22)}
+.vehicle-card .vc-info{flex:1;min-width:0}
+.vehicle-card .vc-info b{font-size:16.5px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
+.vehicle-card .vc-info span{font-size:12.5px;color:var(--txt-2)}
+.default-badge{padding:3px 9px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.8px;background:rgba(0,230,118,.14);border:1px solid rgba(0,230,118,.35);color:#7CFFB2;text-transform:uppercase}
+.vstats{display:flex;gap:0;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+.vstat{flex:1;text-align:center}
+.vstat + .vstat{border-left:1px solid rgba(255,255,255,.07)}
+.vstat b{font-size:16px;font-weight:800;display:block;letter-spacing:-.4px}
+.vstat span{font-size:10.5px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--txt-3)}
+.addv{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  padding:17px;border-radius:var(--r-md);margin-top:3px;
+  border:1.5px dashed rgba(141,180,255,.35);color:#8db4ff;font-size:14.5px;font-weight:700;
+  background:rgba(79,140,255,.05);transition:all .3s var(--ease);
+}
+.addv:active{background:rgba(79,140,255,.13);transform:scale(.98)}
+.emg-card{margin-top:18px;padding:19px 20px}
+.emg-card h3{font-size:15px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:9px;margin-bottom:13px}
+.emg-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.06);font-size:13.5px}
+.emg-row i{font-style:normal;color:var(--txt-3);font-weight:600;font-size:12.5px}
+.emg-row b{font-weight:700}
+
+/* modal sheet */
+.sheet-veil{position:absolute;inset:0;z-index:94;background:rgba(5,8,18,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .4s}
+.sheet-veil.show{opacity:1;pointer-events:auto}
+.sheet{
+  position:absolute;left:10px;right:10px;bottom:10px;z-index:95;
+  border-radius:36px;padding:14px 22px 26px;
+  background:rgba(21,30,57,.92);border:1px solid var(--stroke-hi);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  box-shadow:var(--shadow-deep);
+  transform:translateY(112%);transition:transform .6s var(--spring);
+}
+.sheet.show{transform:none}
+.grab{width:40px;height:4.5px;border-radius:99px;background:rgba(255,255,255,.22);margin:0 auto 18px}
+.sheet h2{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-bottom:16px}
+.type-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.type-opt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:20px;background:rgba(255,255,255,.05);border:1.5px solid var(--stroke);font-size:12px;font-weight:700;color:var(--txt-2);transition:all .3s var(--ease)}
+.type-opt.on{background:rgba(79,140,255,.16);border-color:rgba(120,170,255,.6);color:var(--txt);box-shadow:0 8px 22px -8px rgba(79,140,255,.5)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--txt-3);margin-bottom:7px}
+.field input{width:100%;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--stroke);color:var(--txt);font-size:15px;outline:none;transition:border-color .3s,box-shadow .3s}
+.field input:focus{border-color:rgba(120,170,255,.55);box-shadow:0 0 0 4px rgba(79,140,255,.13)}
+
+/* ============================================================
+   PROFILE
+   ============================================================ */
+.prof-head{display:flex;align-items:center;gap:16px;padding:6px 4px 22px}
+.prof-ava{width:74px;height:74px;border-radius:28px;flex:none;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;background:linear-gradient(140deg,#5e96ff,#7a5cff 70%,#00c8d8);box-shadow:0 16px 36px -10px rgba(79,140,255,.55),inset 0 1.5px 0 rgba(255,255,255,.5);position:relative}
+.prof-ava::after{content:"";position:absolute;inset:-5px;border-radius:32px;border:1.5px solid rgba(141,180,255,.35)}
+.prof-head h2{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.prof-head p{font-size:13px;color:var(--txt-2);margin-top:3px}
+.pro-card{position:relative;overflow:hidden;padding:20px 21px;border-radius:var(--r-lg);margin-bottom:18px;background:rgba(79,140,255,.10);border:1px solid rgba(141,180,255,.35);box-shadow:var(--shadow-soft),inset 0 1px 0 rgba(255,255,255,.16)}
+.pro-card .pc-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(79,140,255,.22);border:1px solid rgba(141,180,255,.4);font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:#BBD4FF}
+.pro-card h3{font-size:19px;font-weight:800;letter-spacing:-.4px;margin:11px 0 5px}
+.pro-card p{font-size:12.5px;color:rgba(244,247,255,.8);max-width:230px}
+.pro-card .pc-btn{margin-top:15px;display:inline-flex;padding:11px 20px;border-radius:16px;background:#fff;color:#10204a;font-size:13px;font-weight:800;box-shadow:0 10px 24px -6px rgba(0,0,0,.4);transition:transform .35s var(--spring)}
+.pro-card .pc-btn:active{transform:scale(.92)}
+.setgroup{margin-bottom:18px}
+.setgroup > .eyebrow{display:block;margin:0 6px 10px}
+.setcard{border-radius:var(--r-md);overflow:hidden}
+.setrow{display:flex;align-items:center;gap:13px;padding:15px 17px;font-size:14.5px;font-weight:600;transition:background .25s;cursor:pointer}
+.setrow:active{background:rgba(255,255,255,.05)}
+.setrow + .setrow{border-top:1px solid rgba(255,255,255,.06)}
+.setrow .si{width:36px;height:36px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07);border:1px solid var(--stroke)}
+.setrow .sl{flex:1}
+.setrow .sl span{display:block;font-size:11.5px;font-weight:500;color:var(--txt-3);margin-top:2px}
+.setrow .sval{font-size:13px;color:var(--txt-3);font-weight:600}
+.switch{position:relative;width:48px;height:29px;flex:none}
+.switch input{position:absolute;opacity:0;inset:0;cursor:pointer;z-index:2;width:100%;height:100%}
+.switch .tr{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid var(--stroke);transition:all .35s var(--ease)}
+.switch .tr::after{content:"";position:absolute;top:2.5px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:transform .4s var(--spring)}
+.switch input:checked + .tr{background:linear-gradient(135deg,#3f7bf0,#00c8d8);border-color:transparent;box-shadow:0 6px 16px -4px rgba(79,140,255,.6)}
+.switch input:checked + .tr::after{transform:translateX(19px)}
+.about-foot{text-align:center;padding:8px 0 4px;color:var(--txt-3);font-size:12px;line-height:1.8}
+.about-foot b{color:var(--txt-2)}
+
+/* ============================================================
+   BOTTOM NAV
+   ============================================================ */
+.bnav{
+  position:absolute;left:14px;right:14px;bottom:14px;z-index:70;height:74px;
+  display:flex;align-items:center;justify-content:space-around;
+  border-radius:30px;padding:0 8px;
+  background:rgba(16,23,44,.72);border:1px solid var(--stroke-hi);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  box-shadow:var(--shadow-deep),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.nbtn{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;
+  width:60px;min-height:50px;padding:8px 0;border-radius:18px;color:var(--txt-3);
+  font-size:10px;font-weight:600;letter-spacing:.3px;
+  transition:color .3s,transform .35s var(--spring);
+}
+.nbtn:active{transform:scale(.9)}
+.nbtn svg{transition:transform .4s var(--spring)}
+.nbtn.on{color:#9CC0FF}
+.nbtn.on svg{transform:translateY(-1px)}
+.nbtn .nb-dot{display:none}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.15s!important}
+}
+:focus-visible{outline:2px solid rgba(120,170,255,.8);outline-offset:3px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="phone" id="phone">
+<!-- ======== shared SVG defs ======== -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="carBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7FA8FF"/><stop offset=".55" stop-color="#4F8CFF"/><stop offset="1" stop-color="#2A4FB8"/>
+    </linearGradient>
+    <linearGradient id="carGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#CFE6FF" stop-opacity=".9"/><stop offset="1" stop-color="#5E96FF" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="pinGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6FA3FF"/><stop offset="1" stop-color="#3463D8"/>
+    </linearGradient>
+    <linearGradient id="cyanLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00F5FF" stop-opacity="0"/><stop offset=".5" stop-color="#00F5FF"/><stop offset="1" stop-color="#00F5FF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="garageBg" cx=".5" cy=".25" r="1">
+      <stop offset="0" stop-color="#27355e"/><stop offset="1" stop-color="#101729"/>
+    </radialGradient>
+    <linearGradient id="needleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00F5FF"/><stop offset="1" stop-color="#4F8CFF"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="bgfx">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <canvas id="particles"></canvas>
+</div>
+<div class="sheen"></div>
+
+<div class="statusbar">
+  <span id="clock">9:41</span>
+  <span class="sicons">
+    <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="6.5" width="3" height="4.5" rx="1"/><rect x="4.5" y="4.5" width="3" height="6.5" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+    <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M8 9.2a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8ZM8 5.6c1.5 0 2.9.6 3.9 1.6l-1.4 1.4a3.5 3.5 0 0 0-5 0L4.1 7.2A5.5 5.5 0 0 1 8 5.6Zm0-3.7c2.5 0 4.8 1 6.5 2.7L13.1 6A7.2 7.2 0 0 0 8 3.9 7.2 7.2 0 0 0 2.9 6L1.5 4.6A9.2 9.2 0 0 1 8 1.9Z" transform="translate(0,-1.5)"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="2" fill="#00E676"/><path d="M23.5 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" fill-opacity=".5"/></svg>
+  </span>
+</div>
+
+<!-- smart parking detection -->
+<div class="detect" id="detect" role="alert">
+  <svg width="36" height="36" viewBox="0 0 120 140" aria-hidden="true">
+    <path d="M60 130C40 100 15 85 15 55a45 45 0 1 1 90 0c0 30-25 45-45 75Z" fill="url(#pinGrad)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+    <circle cx="45" cy="50" r="5" fill="#0B1020"/><circle cx="75" cy="50" r="5" fill="#0B1020"/>
+    <path d="M48 66q12 9 24 0" stroke="#0B1020" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </svg>
+  <div class="dt"><b>Did you just park your vehicle?</b><span>Looks like you stopped near Centaurus Mall</span></div>
+  <button class="dno" id="detectNo">Not now</button>
+  <button class="dyes" id="detectYes">Yes</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ================= HOME ================= -->
+<section class="view active" id="home">
+  <div class="home-top">
+    <div class="greet">
+      <small id="greetDate">Thursday, June 11</small>
+      <h1><span id="greetWord">Good Evening</span>, <em>Saddam</em></h1>
+    </div>
+    <button class="avatar" data-goto="profile" aria-label="Open profile">S</button>
+  </div>
+
+  <div class="weather" aria-label="Weather: 24 degrees, clear night">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14.5 3.5a8 8 0 1 0 6 12.6A8.5 8.5 0 0 1 14.5 3.5Z" fill="#FFD66B" opacity=".95"/><circle cx="6.5" cy="6" r="1" fill="#8db4ff"/><circle cx="4" cy="10" r=".7" fill="#8db4ff" opacity=".7"/></svg>
+    <span><b>24°</b> &nbsp;Clear night · Islamabad</span>
+  </div>
+
+  <div class="card lift vcard" data-goto="saved" role="button" tabindex="0" aria-label="Vehicle status: Tesla parked at Centaurus Mall">
+    <div class="vrow">
+      <div>
+        <span class="vstatus"><span class="dot"></span> Parked · Safe</span>
+        <h2>Tesla Model 3</h2>
+        <div class="loc">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8db4ff" stroke-width="2.4" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          Centaurus Mall · Level 2 · B-42
+        </div>
+        <div class="ago">Saved <b id="agoTxt">23 min</b> ago</div>
+      </div>
+      <button class="iconbtn" data-goto="find" aria-label="Find vehicle" style="width:40px;height:40px;border-radius:14px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00F5FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2.5-7.5L3 11Z"/></svg>
+      </button>
+    </div>
+    <div class="car-stage">
+      <div class="car-glow"></div>
+      <svg viewBox="0 0 320 140" aria-hidden="true">
+        <path d="M30 102 C40 74 70 56 122 50 C168 45 210 49 244 61 C272 71 290 84 296 98 L297 104 C297 111 290 116 281 116 L46 116 C34 116 27 110 30 102 Z" fill="url(#carBody)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+        <path d="M96 62 C120 54 158 52 190 58 C204 61 216 66 224 73 L210 76 C180 70 140 69 112 74 Z" fill="url(#carGlass)"/>
+        <path d="M163 56 L165 75" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+        <rect x="36" y="92" width="26" height="7" rx="3.5" fill="#CFE6FF" opacity=".85"/>
+        <rect x="258" y="92" width="30" height="7" rx="3.5" fill="#FF8FA8" opacity=".75"/>
+        <circle cx="95" cy="116" r="19" fill="#0B1020" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+        <circle cx="95" cy="116" r="9" fill="none" stroke="#5E96FF" stroke-width="2.5"/>
+        <circle cx="232" cy="116" r="19" fill="#0B1020" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+        <circle cx="232" cy="116" r="9" fill="none" stroke="#5E96FF" stroke-width="2.5"/>
+        <rect x="40" y="135" width="240" height="2.5" rx="1.25" fill="url(#cyanLine)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- signature orb -->
+  <div class="orb-zone">
+    <div class="orb-rings" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span></div>
+    <button class="orb" id="parkOrb" aria-label="I've parked — save my parking location now">
+      <svg class="o-ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-6.2-8-12.5a8 8 0 0 1 16 0C20 15.8 12 22 12 22Z"/><path d="M10 13.5V7h2.6a2.2 2.2 0 1 1 0 4.4H10"/></svg>
+      <span class="o-txt">I've Parked</span>
+    </button>
+    <p class="orb-hint">Location, floor and photo — saved in one tap</p>
+  </div>
+
+  <!-- widgets -->
+  <div class="wgrid">
+    <div class="card lift widget dist" data-goto="find" role="button" tabindex="0">
+      <div class="wt"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00F5FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2.5-7.5L3 11Z"/></svg> Distance</div>
+      <div class="big"><span id="homeDist">742</span><small>m away</small></div>
+      <div class="sub">≈ 9 min walk · head north-east</div>
+    </div>
+    <div class="card lift widget timer" id="timerWidget" role="timer" aria-label="Parking timer">
+      <div class="tring">
+        <svg width="62" height="62" viewBox="0 0 62 62">
+          <circle cx="31" cy="31" r="26" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="5"/>
+          <circle id="timerArc" cx="31" cy="31" r="26" fill="none" stroke="#00F5FF" stroke-width="5" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="65"/>
+        </svg>
+        <span class="tlabel" id="timerPct">60%</span>
+      </div>
+      <div>
+        <div class="wt" style="margin-bottom:5px">Expires in</div>
+        <div class="big" id="timerTxt">1h 12m</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- recent -->
+  <div class="card recent">
+    <div class="rhead"><b>Recent parking</b><button class="seeall" data-goto="history">See all</button></div>
+    <div class="rrow" data-goto="history">
+      <span class="rpin"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8db4ff" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <span class="rt"><b>Centaurus Mall</b><span>Level 2 · Slot B-42</span></span>
+      <span class="rd">23 min ago</span>
+    </div>
+    <div class="rrow" data-goto="history">
+      <span class="rpin"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8db4ff" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <span class="rt"><b>F-7 Markaz, Street 12</b><span>Roadside · near Gloria Jean's</span></span>
+      <span class="rd">Yesterday</span>
+    </div>
+    <div class="rrow" data-goto="history">
+      <span class="rpin"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8db4ff" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <span class="rt"><b>Islamabad Airport · P3</b><span>Long stay · Row F</span></span>
+      <span class="rd">Mon</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SAVED ================= -->
+<section class="view" id="saved">
+  <div class="save-hero">
+    <div class="checkwrap">
+      <div class="halo"></div>
+      <svg width="118" height="118" viewBox="0 0 118 118">
+        <circle cx="59" cy="59" r="49" fill="rgba(0,230,118,.07)"/>
+        <circle class="cring" cx="59" cy="59" r="49" fill="none" stroke="#00E676" stroke-width="3.5" stroke-linecap="round" transform="rotate(-90 59 59)"/>
+        <path class="cmark" d="M39 60.5 53 74 80 46" fill="none" stroke="#00E676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>Parking location secured</h1>
+    <p>Your spot is pinned. Wander freely — we'll bring you back.</p>
+  </div>
+
+  <div class="card spot-card">
+    <div class="addr">
+      <span class="rpin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00F5FF" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <div>
+        <b>Centaurus Mall — Parking Wing B</b>
+        <span>Jinnah Avenue, F-8, Islamabad · 33.7077° N, 73.0501° E</span>
+      </div>
+    </div>
+    <div class="spot-meta">
+      <div class="meta-chip"><i>Saved at</i><b id="savedAtTxt">6:48 PM</b></div>
+      <div class="meta-chip"><i>Floor</i><b class="cy">Level 2</b></div>
+      <div class="meta-chip"><i>Slot</i><b class="cy">B-42</b></div>
+    </div>
+  </div>
+
+  <div class="media-row">
+    <div class="photo-card">
+      <svg viewBox="0 0 180 130" preserveAspectRatio="xMidYMid slice">
+        <rect width="180" height="130" fill="url(#garageBg)"/>
+        <rect x="0" y="96" width="180" height="34" fill="#0c1322"/>
+        <path d="M20 96 V60 h14 v36" fill="#1b2745"/><path d="M150 96 V58 h16 v38" fill="#1b2745"/>
+        <rect x="48" y="100" width="3" height="22" rx="1.5" fill="#F4F7FF" opacity=".5"/>
+        <rect x="126" y="100" width="3" height="22" rx="1.5" fill="#F4F7FF" opacity=".5"/>
+        <text x="88" y="118" text-anchor="middle" font-family="inherit" font-size="13" font-weight="800" fill="#8db4ff" opacity=".9">B-42</text>
+        <path d="M62 96 C66 84 76 78 92 77 C106 76 118 79 126 86 C131 90 133 93 133 96 Z" fill="#4F8CFF" opacity=".9"/>
+        <circle cx="78" cy="96" r="6.5" fill="#0B1020" stroke="#8db4ff" stroke-width="1.5"/>
+        <circle cx="117" cy="96" r="6.5" fill="#0B1020" stroke="#8db4ff" stroke-width="1.5"/>
+        <rect x="22" y="22" width="42" height="13" rx="4" fill="rgba(0,245,255,.14)" stroke="rgba(0,245,255,.5)" stroke-width="1"/>
+        <text x="43" y="32" text-anchor="middle" font-size="8.5" font-weight="700" fill="#00F5FF">LEVEL 2</text>
+        <circle cx="160" cy="20" r="7" fill="#FFD66B" opacity=".25"/><circle cx="160" cy="20" r="3.2" fill="#FFD66B" opacity=".8"/>
+      </svg>
+      <span class="photo-tag">PHOTO</span>
+    </div>
+    <div class="card voice-card" id="voiceCard">
+      <span class="vc-t">Voice note</span>
+      <div class="vplay">
+        <button class="vbtn" id="voiceBtn" aria-label="Play voice note">
+          <svg id="voicePlayIc" width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5L7 4.5Z"/></svg>
+        </button>
+        <div class="wave" aria-hidden="true"></div>
+      </div>
+      <span class="vtime" id="voiceTime">0:07</span>
+    </div>
+  </div>
+
+  <div class="saved-cta">
+    <button class="btn primary" data-goto="find">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2.5-7.5L3 11Z"/></svg>
+      Take Me Back
+    </button>
+    <button class="btn ghost" data-goto="home">Done</button>
+  </div>
+</section>
+
+<!-- ================= FIND ================= -->
+<section class="view" id="find">
+  <div class="shead">
+    <div><h1>Find my vehicle</h1><p>Tesla Model 3 · Centaurus Mall</p></div>
+    <button class="iconbtn" data-goto="home" aria-label="Back to home">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+  </div>
+
+  <div class="compass-zone">
+    <div class="czglow"></div>
+    <svg id="compassSvg" viewBox="0 0 300 300" role="img" aria-label="Compass pointing to your vehicle">
+      <circle cx="150" cy="150" r="143" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/>
+      <circle cx="150" cy="150" r="124" fill="rgba(11,16,32,.45)" stroke="rgba(255,255,255,.08)"/>
+      <g id="dialG">
+        <g id="ticks"></g>
+        <text x="150" y="36" text-anchor="middle" font-size="15" font-weight="800" fill="#00F5FF">N</text>
+        <text x="269" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="rgba(244,247,255,.45)">E</text>
+        <text x="150" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="rgba(244,247,255,.45)">S</text>
+        <text x="31" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="rgba(244,247,255,.45)">W</text>
+      </g>
+      <circle cx="150" cy="150" r="96" fill="none" stroke="rgba(79,140,255,.22)" stroke-dasharray="2 7"/>
+      <g id="needleG">
+        <path d="M150 62 L168 152 L150 140 L132 152 Z" fill="url(#needleGrad)" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+        <path d="M150 238 L160 158 L150 166 L140 158 Z" fill="rgba(244,247,255,.18)"/>
+      </g>
+      <circle cx="150" cy="150" r="13" fill="#16203c" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+      <circle cx="150" cy="150" r="4.5" fill="#00F5FF"/>
+      <circle id="targetBlip" cx="150" cy="48" r="5" fill="#00E676"/>
+    </svg>
+  </div>
+
+  <div class="find-stats">
+    <div class="dist"><span id="findDist">742</span><small> m</small></div>
+    <div class="dir">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00F5FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      Head <b id="findDir">&nbsp;North-East</b>
+    </div>
+    <div class="eta-pills">
+      <span class="chip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="2"/><path d="M10 21l2-6-2.5-2 1-5 4 1 2 3h2.5M8.5 12.5 7 14l-2 7"/></svg>
+        <b id="findEta">9 min</b>&nbsp;walk
+      </span>
+    </div>
+  </div>
+
+  <div class="card nav-card">
+    <span class="turn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00F5FF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19V11a4 4 0 0 1 4-4h8"/><path d="M14 3l4 4-4 4"/></svg>
+    </span>
+    <div><b>Turn right at Atrium exit</b><span>then 120 m · escalator to Level 2</span></div>
+    <span class="live"><span class="dot"></span>LIVE</span>
+  </div>
+
+  <div class="find-actions">
+    <button class="btn primary" id="arBtn">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.4"/></svg>
+      Start AR Navigation
+    </button>
+    <div class="maps-row">
+      <button class="map-opt" data-toast="Calculating walking route…">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#8db4ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="2"/><path d="M10 21l2-6-2.5-2 1-5 4 1 2 3h2.5M8.5 12.5 7 14l-2 7"/></svg>
+        Walking
+      </button>
+      <button class="map-opt" data-toast="Opening Google Maps…">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#7CFFB2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        Google Maps
+      </button>
+      <button class="map-opt" data-toast="Opening Apple Maps…">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#a9c6ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5-2V5l5 2m0 13 6-3m-6 3V7m6 10 5 2V8l-5-2m0 11V6M9 7l6-3"/></svg>
+        Apple Maps
+      </button>
+    </div>
+  </div>
+  <button class="found-link" id="foundBtn">I can see my vehicle</button>
+</section>
+
+<!-- ================= HISTORY ================= -->
+<section class="view" id="history">
+  <div class="shead">
+    <div><h1>History</h1><p id="histCount">12 parking sessions · 9h 36m total</p></div>
+    <button class="iconbtn" aria-label="Sort history" data-toast="Sorted by newest first">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13M3 12h9M3 18h5M17 9l3-3 3 3M20 6v12"/></svg>
+    </button>
+  </div>
+
+  <div class="search">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="rgba(238,243,255,.45)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="histSearch" type="search" placeholder="Search places, slots, notes…" aria-label="Search parking history">
+  </div>
+
+  <div class="filters" id="histFilters" role="tablist">
+    <button class="chip on" data-f="all">All</button>
+    <button class="chip" data-f="car">Cars</button>
+    <button class="chip" data-f="bike">Bikes</button>
+    <button class="chip" data-f="bicycle">Bicycles</button>
+    <button class="chip" data-f="week">This week</button>
+  </div>
+
+  <div id="histList"></div>
+
+  <div class="empty" id="histEmpty">
+    <svg width="120" height="132" viewBox="0 0 120 140" aria-hidden="true">
+      <ellipse cx="60" cy="128" rx="34" ry="7" fill="rgba(79,140,255,.14)"/>
+      <path d="M60 122C42 95 20 81 20 54a40 40 0 1 1 80 0c0 27-22 41-40 68Z" fill="url(#pinGrad)" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+      <circle cx="47" cy="50" r="4.5" fill="#0B1020"/><circle cx="73" cy="50" r="4.5" fill="#0B1020"/>
+      <path d="M50 64q10 7 20 0" stroke="#0B1020" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      <circle cx="38" cy="58" r="4" fill="#FF8FA8" opacity=".5"/><circle cx="82" cy="58" r="4" fill="#FF8FA8" opacity=".5"/>
+      <path d="M95 28l4-9 4 9 9 1.5-7 6 2 9.5-8-5-8 5 2-9.5-7-6 9-1.5Z" fill="#FFD66B" opacity=".35" transform="scale(.55) translate(85 -10)"/>
+    </svg>
+    <h3 id="emptyTitle">No parking sessions yet</h3>
+    <p id="emptySub">Your parking story starts with one tap of the orb.</p>
+  </div>
+</section>
+
+<!-- ================= VEHICLES ================= -->
+<section class="view" id="vehicles">
+  <div class="shead">
+    <div><h1>My garage</h1><p>3 vehicles · Tesla is your default</p></div>
+    <button class="iconbtn" id="addVehicleTop" aria-label="Add vehicle">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8db4ff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </div>
+  <div id="vehicleList"></div>
+  <button class="addv" id="addVehicleBtn">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    Add a vehicle
+  </button>
+
+  <div class="card emg-card">
+    <h3>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FF8FA8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3l9-16Z"/><path d="M12 10v4M12 17.5v.5"/></svg>
+      Emergency information
+    </h3>
+    <div class="emg-row"><i>Registration</i><b>ISB-742 · Tesla Model 3</b></div>
+    <div class="emg-row"><i>Insurance</i><b>EFU Auto · POL-99281</b></div>
+    <div class="emg-row"><i>Expiry</i><b>14 Mar 2027</b></div>
+    <div class="emg-row"><i>Emergency contact</i><b>Hamza · +92 300 1234567</b></div>
+  </div>
+</section>
+
+<!-- ================= PROFILE ================= -->
+<section class="view" id="profile">
+  <div class="prof-head">
+    <div class="prof-ava">S</div>
+    <div>
+      <h2>Saddam</h2>
+      <p>saddamhh21@gmail.com</p>
+      <p style="margin-top:6px"><span class="htag veh">47 spots saved</span></p>
+    </div>
+  </div>
+
+  <div class="pro-card">
+    <span class="pc-tag">PARKMATE PRO</span>
+    <h3>Park smarter, worry less</h3>
+    <p>AR navigation, unlimited photo history and smart expiry alerts.</p>
+    <button class="pc-btn" data-toast="Pro trial started — 14 days free">Try free for 14 days</button>
+  </div>
+
+  <div class="setgroup">
+    <span class="eyebrow">Notifications</span>
+    <div class="card setcard">
+      <label class="setrow">
+        <span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8db4ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 7-2.5 8-2.5 8h17S18 16 18 9"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span>
+        <span class="sl">Expiry reminders<span>15 min before your meter runs out</span></span>
+        <span class="switch"><input type="checkbox" checked aria-label="Expiry reminders"><span class="tr"></span></span>
+      </label>
+      <label class="setrow">
+        <span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7CFFB2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <span class="sl">Smart parking detection<span>Suggest saving when you stop driving</span></span>
+        <span class="switch"><input type="checkbox" checked aria-label="Smart parking detection"><span class="tr"></span></span>
+      </label>
+      <label class="setrow">
+        <span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFD66B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2M19 12h2M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg></span>
+        <span class="sl">Street-cleaning alerts<span>Weekly schedule for saved streets</span></span>
+        <span class="switch"><input type="checkbox" aria-label="Street cleaning alerts"><span class="tr"></span></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="setgroup">
+    <span class="eyebrow">Parking preferences</span>
+    <div class="card setcard">
+      <button class="setrow" data-toast="Default navigation: Google Maps">
+        <span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8db4ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2.5-7.5L3 11Z"/></svg></span>
+        <span class="sl">Default navigation</span><span class="sval">Google Maps ›</span>
+      </button>
+      <button class="setrow" data-toast="Reminder lead time: 15 minutes">
+        <span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00F5FF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg></span>
+        <span class="sl">Reminder lead time</span><span class="sval">15 min ›</span>
+      </button>
+      <button class="setrow" data-toast="Distance unit: metric">
+        <span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a9c6ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M7 9v6M12 8v8M17 9v6"/></svg></span>
+        <span class="sl">Units</span><span class="sval">Metric ›</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="setgroup">
+    <span class="eyebrow">About</span>
+    <div class="card setcard">
+      <button class="setrow" data-toast="You're up to date"><span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8db4ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span><span class="sl">Version</span><span class="sval">2.4.1 (latest)</span></button>
+      <button class="setrow" data-toast="Opening privacy policy…"><span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8db4ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3Z"/></svg></span><span class="sl">Privacy &amp; data</span><span class="sval">›</span></button>
+      <button class="setrow" data-toast="Thanks — we read every word"><span class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8db4ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 21l1.8-5.4A8 8 0 1 1 21 12Z"/></svg></span><span class="sl">Send feedback</span><span class="sval">›</span></button>
+    </div>
+  </div>
+  <p class="about-foot">Made with care for people who forget where they parked.<br><b>ParkMate</b> · © 2026</p>
+</section>
+
+<!-- welcome back overlay -->
+<div class="overlay" id="welcomeOvl">
+  <div class="ovl-card">
+    <svg class="big-emoji" width="84" height="96" viewBox="0 0 120 140" aria-hidden="true" style="display:block;margin:0 auto">
+      <ellipse cx="60" cy="130" rx="30" ry="6" fill="rgba(79,140,255,.16)"/>
+      <path d="M60 124C43 99 22 85 22 56a38 38 0 1 1 76 0c0 29-21 43-38 68Z" fill="url(#pinGrad)" stroke="rgba(255,255,255,.32)" stroke-width="2"/>
+      <path d="M44 50a4.5 4.5 0 0 1 9 0M67 50a4.5 4.5 0 0 1 9 0" stroke="#0B1020" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M47 62q13 11 26 0" stroke="#0B1020" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <circle cx="38" cy="58" r="4" fill="#00F5FF" opacity=".4"/><circle cx="82" cy="58" r="4" fill="#00F5FF" opacity=".4"/>
+    </svg>
+    <h2>Welcome back</h2>
+    <p>Your vehicle missed you. Found in 9 minutes — right where you left it.</p>
+    <button class="btn primary" id="welcomeClose">Drive safe</button>
+  </div>
+</div>
+
+<!-- add vehicle sheet -->
+<div class="sheet-veil" id="sheetVeil"></div>
+<div class="sheet" id="addSheet" role="dialog" aria-label="Add a vehicle">
+  <div class="grab"></div>
+  <h2>Add a vehicle</h2>
+  <div class="type-row" id="typeRow">
+    <button class="type-opt on" data-type="car"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-3l1.5-4.5A2 2 0 0 1 7.4 7h9.2a2 2 0 0 1 1.9 1.5L20 13v3"/><path d="M4 16h16v2.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V18H7.5v.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V16Z"/><circle cx="7.5" cy="13.5" r=".5"/><circle cx="16.5" cy="13.5" r=".5"/></svg>Car</button>
+    <button class="type-opt" data-type="bike"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 10h4.5l3 7M9 10 8 7h2.5M13 10l1.5-3h2l1 3"/></svg>Bike</button>
+    <button class="type-opt" data-type="bicycle"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.4"/><circle cx="18.5" cy="17" r="3.4"/><path d="M5.5 17 10 9h6M10 9 8.5 6h3M16 9l2.5 8M10 9l3 8h-7.5"/></svg>Bicycle</button>
+  </div>
+  <div class="field"><label for="vName">Vehicle name</label><input id="vName" placeholder="e.g. Honda Civic"></div>
+  <div class="field"><label for="vPlate">License plate</label><input id="vPlate" placeholder="e.g. ISB-1234"></div>
+  <button class="btn primary" id="saveVehicle" style="margin-top:6px">Save to garage</button>
+</div>
+
+<!-- bottom nav -->
+<nav class="bnav" aria-label="Main navigation">
+  <button class="nbtn on" data-nav="home" aria-label="Home">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5Z"/><path d="M9.5 20.5v-6h5v6"/></svg>
+    Home<span class="nb-dot"></span>
+  </button>
+  <button class="nbtn" data-nav="find" aria-label="Find my vehicle">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+    Find<span class="nb-dot"></span>
+  </button>
+  <button class="nbtn" data-nav="history" aria-label="Parking history">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 18v-4h4M12 8v4.5l3 2"/></svg>
+    History<span class="nb-dot"></span>
+  </button>
+  <button class="nbtn" data-nav="vehicles" aria-label="My vehicles">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-3l1.5-4.5A2 2 0 0 1 7.4 7h9.2a2 2 0 0 1 1.9 1.5L20 13v3"/><path d="M4 16h16v2.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V18H7.5v.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V16Z"/></svg>
+    Garage<span class="nb-dot"></span>
+  </button>
+  <button class="nbtn" data-nav="profile" aria-label="Profile">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/></svg>
+    Profile<span class="nb-dot"></span>
+  </button>
+</nav>
+</div>
+</div>
+<script>
+"use strict";
+/* ============================================================
+   PARKMATE · App logic
+   ============================================================ */
+const $  = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const phone = $("#phone");
+const haptic = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+
+/* ---------------- State ---------------- */
+const state = {
+  savedAt:   Date.now() - 23 * 60000,           // saved 23 min ago
+  expiresAt: Date.now() + 72 * 60000,           // expires in 1h 12m
+  totalMs:   120 * 60000,                       // 2h meter
+  distance:  742,
+  view: "home",
+  filter: "all",
+  query: ""
+};
+
+/* ---------------- Status clock + greeting ---------------- */
+function tickClock() {
+  const d = new Date();
+  $("#clock").textContent = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/i, "");
+  const h = d.getHours();
+  $("#greetWord").textContent = h < 5 ? "Good Night" : h < 12 ? "Good Morning" : h < 17 ? "Good Afternoon" : "Good Evening";
+  $("#greetDate").textContent = d.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
+}
+tickClock(); setInterval(tickClock, 30000);
+
+/* ---------------- Navigation ---------------- */
+function goto(name) {
+  if (name === state.view) return;
+  const cur = $("#" + state.view), nxt = $("#" + name);
+  cur.classList.add("leaving"); cur.classList.remove("active");
+  setTimeout(() => cur.classList.remove("leaving"), 450);
+  nxt.classList.add("active");
+  nxt.scrollTop = 0;
+  state.view = name;
+  $$(".nbtn").forEach(b => b.classList.toggle("on", b.dataset.nav === name));
+  haptic(8);
+}
+$$(".nbtn").forEach(b => b.addEventListener("click", () => goto(b.dataset.nav)));
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-goto]");
+  if (g) goto(g.dataset.goto);
+  const t = e.target.closest("[data-toast]");
+  if (t) toast(t.dataset.toast);
+});
+
+/* ---------------- Toast ---------------- */
+let toastT;
+function toast(msg, ms = 2400) {
+  const el = $("#toast");
+  el.innerHTML = msg;
+  el.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove("show"), ms);
+}
+
+/* ---------------- Live timers ---------------- */
+function fmtAgo(ms) {
+  const m = Math.max(0, Math.round(ms / 60000));
+  if (m < 60) return m + " min";
+  return Math.floor(m / 60) + "h " + (m % 60) + "m";
+}
+function fmtLeft(ms) {
+  if (ms <= 0) return "Expired";
+  const m = Math.ceil(ms / 60000);
+  return m < 60 ? m + "m" : Math.floor(m / 60) + "h " + (m % 60) + "m";
+}
+let warned = false;
+function tickTimers() {
+  $("#agoTxt").textContent = fmtAgo(Date.now() - state.savedAt);
+  const left = state.expiresAt - Date.now();
+  $("#timerTxt").textContent = fmtLeft(left);
+  const frac = Math.max(0, Math.min(1, left / state.totalMs));
+  $("#timerArc").style.strokeDashoffset = (163.4 * (1 - frac)).toFixed(1);
+  $("#timerPct").textContent = Math.round(frac * 100) + "%";
+  const w = $("#timerWidget");
+  w.classList.toggle("warn", left < 15 * 60000);
+  $("#timerArc").setAttribute("stroke", left < 15 * 60000 ? "#FFB547" : "#00F5FF");
+  if (left < 15 * 60000 && left > 0 && !warned) {
+    warned = true;
+    toast("Parking expires in 15 minutes");
+    haptic([20, 60, 20]);
+  }
+}
+tickTimers(); setInterval(tickTimers, 1000);
+
+/* ---------------- Particles (living background) ---------------- */
+const cv = $("#particles"), cx2 = cv.getContext("2d");
+let pts = [], px = 0, py = 0;
+function sizeCanvas() {
+  const r = phone.getBoundingClientRect();
+  cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio;
+  cx2.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  pts = Array.from({ length: 34 }, () => ({
+    x: Math.random() * r.width, y: Math.random() * r.height,
+    r: .6 + Math.random() * 1.8, z: .3 + Math.random() * .7,
+    vx: (Math.random() - .5) * .12, vy: -.05 - Math.random() * .16,
+    tw: Math.random() * Math.PI * 2
+  }));
+}
+sizeCanvas(); addEventListener("resize", sizeCanvas);
+phone.addEventListener("pointermove", e => {
+  const r = phone.getBoundingClientRect();
+  px = (e.clientX - r.left) / r.width - .5;
+  py = (e.clientY - r.top) / r.height - .5;
+  // subtle parallax on blobs
+  $$(".blob").forEach((b, i) => {
+    const k = (i + 1) * 7;
+    b.style.transform = `translate(${px * k}px,${py * k}px)`;
+  });
+});
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function drawParticles(t) {
+  const w = cv.width / devicePixelRatio, h = cv.height / devicePixelRatio;
+  cx2.clearRect(0, 0, w, h);
+  for (const p of pts) {
+    p.x += p.vx + px * p.z * .4; p.y += p.vy;
+    if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+    if (p.x < -8) p.x = w + 8; if (p.x > w + 8) p.x = -8;
+    const a = .25 + .45 * Math.abs(Math.sin(t / 1400 + p.tw));
+    cx2.beginPath();
+    cx2.fillStyle = p.z > .75 ? `rgba(0,245,255,${a * .8})` : `rgba(150,185,255,${a * .55})`;
+    cx2.arc(p.x, p.y, p.r, 0, 7);
+    cx2.fill();
+  }
+  if (!REDUCED) requestAnimationFrame(drawParticles);
+}
+requestAnimationFrame(drawParticles);
+
+/* ---------------- The Orb · save flow ---------------- */
+const orb = $("#parkOrb");
+let saving = false;
+orb.addEventListener("click", () => {
+  if (saving) return;
+  saving = true;
+  haptic([12, 40, 24]);
+  orb.classList.add("saving");
+  const rip = document.createElement("span");
+  rip.className = "orb-ripple";
+  orb.parentElement.appendChild(rip);
+  setTimeout(() => rip.remove(), 950);
+  setTimeout(() => {
+    orb.classList.remove("saving");
+    saving = false;
+    state.savedAt = Date.now();
+    state.expiresAt = Date.now() + state.totalMs;
+    warned = false;
+    $("#savedAtTxt").textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    tickTimers();
+    goto("saved");
+    confettiBurst();
+    haptic([10, 30, 10, 30, 40]);
+  }, 950);
+});
+
+/* confetti on save */
+function confettiBurst() {
+  // restrained brand burst — small luminous dots, brand palette only
+  const colors = ["#4F8CFF", "#00F5FF", "#FFFFFF", "#00E676"];
+  const r = phone.getBoundingClientRect();
+  for (let i = 0; i < 16; i++) {
+    const c = document.createElement("i");
+    c.className = "confetti";
+    c.style.cssText = `left:${r.width / 2}px;top:178px;background:${colors[i % colors.length]};opacity:1;width:5px;height:5px;border-radius:50%;box-shadow:0 0 8px ${colors[i % colors.length]}66`;
+    phone.appendChild(c);
+    const ang = (i / 16) * Math.PI * 2 + Math.random() * .4, v = 70 + Math.random() * 60;
+    c.animate([
+      { transform: "translate(0,0) scale(1)", opacity: 1 },
+      { transform: `translate(${Math.cos(ang) * v}px,${Math.sin(ang) * v + 30}px) scale(.3)`, opacity: 0 }
+    ], { duration: 750 + Math.random() * 300, easing: "cubic-bezier(.16,.8,.4,1)" }).onfinish = () => c.remove();
+  }
+}
+
+/* ---------------- Voice note ---------------- */
+const wave = $(".wave");
+for (let i = 0; i < 26; i++) {
+  const bar = document.createElement("i");
+  bar.style.setProperty("--h", (22 + Math.abs(Math.sin(i * .8)) * 65) + "%");
+  bar.style.setProperty("--i", i);
+  wave.appendChild(bar);
+}
+let playT = null, sec = 7;
+$("#voiceBtn").addEventListener("click", () => {
+  const card = $("#voiceCard"), playing = card.classList.toggle("playing");
+  $("#voicePlayIc").innerHTML = playing
+    ? '<rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/>'
+    : '<path d="M7 4.5v15l13-7.5L7 4.5Z"/>';
+  clearInterval(playT);
+  if (playing) {
+    sec = 7;
+    playT = setInterval(() => {
+      sec--;
+      $("#voiceTime").textContent = "0:0" + Math.max(0, sec);
+      if (sec <= 0) { clearInterval(playT); card.classList.remove("playing");
+        $("#voicePlayIc").innerHTML = '<path d="M7 4.5v15l13-7.5L7 4.5Z"/>';
+        $("#voiceTime").textContent = "0:07"; }
+    }, 1000);
+  } else $("#voiceTime").textContent = "0:07";
+});
+
+/* ---------------- Compass ---------------- */
+// dial ticks
+const ticksG = $("#ticks");
+let tickHtml = "";
+for (let i = 0; i < 60; i++) {
+  const a = i * 6 * Math.PI / 180, major = i % 15 === 0, len = major ? 12 : 6;
+  const x1 = 150 + Math.sin(a) * 124, y1 = 150 - Math.cos(a) * 124;
+  const x2 = 150 + Math.sin(a) * (124 - len), y2 = 150 - Math.cos(a) * (124 - len);
+  tickHtml += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(244,247,255,${major ? .5 : .18})" stroke-width="${major ? 2 : 1.2}" stroke-linecap="round"/>`;
+}
+ticksG.innerHTML = tickHtml;
+
+const DIRS = ["North", "North-East", "East", "South-East", "South", "South-West", "West", "North-West"];
+let heading = 0, useDevice = false;
+const targetBearing = 42; // NE — toward the vehicle
+
+addEventListener("deviceorientation", e => {
+  if (e.alpha != null) { useDevice = true; heading = 360 - e.alpha; }
+}, { passive: true });
+
+function compassLoop(t) {
+  if (!useDevice) {
+    // organic simulated heading drift
+    heading = 8 * Math.sin(t / 2600) + 4 * Math.sin(t / 900 + 2) + 2 * Math.sin(t / 380);
+  }
+  const rel = ((targetBearing - heading) % 360 + 360) % 360;
+  $("#dialG").style.transform = `rotate(${-heading}deg)`;
+  $("#needleG").style.transform = `rotate(${rel}deg)`;
+  const blipA = rel * Math.PI / 180;
+  const blip = $("#targetBlip");
+  blip.setAttribute("cx", (150 + Math.sin(blipA) * 102).toFixed(1));
+  blip.setAttribute("cy", (150 - Math.cos(blipA) * 102).toFixed(1));
+  $("#findDir").textContent = " " + DIRS[Math.round(rel / 45) % 8];
+  if (!REDUCED) requestAnimationFrame(compassLoop);
+}
+requestAnimationFrame(compassLoop);
+
+// gentle live distance flutter + slow approach while on find screen
+setInterval(() => {
+  if (state.view === "find" && state.distance > 6) {
+    state.distance = Math.max(6, state.distance - (1 + Math.random() * 3));
+  }
+  const d = Math.round(state.distance + Math.sin(Date.now() / 3000) * 2);
+  $("#findDist").textContent = d;
+  $("#homeDist").textContent = d;
+  $("#findEta").textContent = Math.max(1, Math.round(d / 83)) + " min";
+}, 800);
+
+$("#arBtn").addEventListener("click", () => {
+  toast("AR navigation needs camera access — demo build");
+  haptic(15);
+});
+$("#foundBtn").addEventListener("click", () => {
+  $("#welcomeOvl").classList.add("show");
+  confettiBurst();
+  haptic([15, 50, 15, 50, 60]);
+});
+$("#welcomeClose").addEventListener("click", () => {
+  $("#welcomeOvl").classList.remove("show");
+  state.distance = 742;
+  goto("home");
+});
+
+/* ---------------- Smart parking detection ---------------- */
+setTimeout(() => { if (state.view === "home") $("#detect").classList.add("show"); }, 6500);
+$("#detectNo").addEventListener("click", () => $("#detect").classList.remove("show"));
+$("#detectYes").addEventListener("click", () => {
+  $("#detect").classList.remove("show");
+  orb.click();
+});
+
+/* ---------------- History data + render ---------------- */
+const HISTORY = [
+  { group: "Today",        name: "Centaurus Mall",          meta: "Level 2 · Slot B-42 · photo + voice note", dur: "38m",  durSub: "ongoing", veh: "car",     tag: "Tesla",  hue: "#4F8CFF" },
+  { group: "Today",        name: "Blue Area, Fazal-e-Haq Rd", meta: "Street parking · meter #44",            dur: "1h 05m", durSub: "Rs 80",  veh: "car",     tag: "Tesla",  hue: "#00F5FF" },
+  { group: "Yesterday",    name: "F-7 Markaz, Street 12",   meta: "Roadside · near Gloria Jean's",           dur: "2h 10m", durSub: "free",   veh: "car",     tag: "Tesla",  hue: "#5E96FF" },
+  { group: "Yesterday",    name: "Safa Gold Mall",          meta: "Basement 1 · Slot C-17",                  dur: "55m",   durSub: "Rs 50",   veh: "bike",    tag: "MT-15",  hue: "#00F5FF" },
+  { group: "Monday, Jun 8",name: "Islamabad Airport · P3",  meta: "Long stay · Row F · photo saved",         dur: "9h 40m", durSub: "Rs 600", veh: "car",     tag: "Tesla",  hue: "#4F8CFF" },
+  { group: "Monday, Jun 8",name: "F-9 Park, Gate 2",        meta: "Cycle stand · helmet locked",             dur: "1h 30m", durSub: "free",   veh: "bicycle", tag: "Trek",   hue: "#5E96FF" },
+  { group: "Last week",    name: "Giga Mall, DHA II",       meta: "Level 4 · Slot D-08",                     dur: "3h 20m", durSub: "Rs 100", veh: "car",     tag: "Tesla",  hue: "#4F8CFF" },
+  { group: "Last week",    name: "NUST H-12, Gate 10",      meta: "Visitor parking · near library",          dur: "4h 02m", durSub: "free",   veh: "bike",    tag: "MT-15",  hue: "#5E96FF" }
+];
+const VEH_LABEL = { car: "Car", bike: "Bike", bicycle: "Bicycle" };
+
+function thumbSvg(hue) {
+  return `<svg viewBox="0 0 56 56"><rect width="56" height="56" fill="url(#garageBg)"/>
+    <path d="M0 38h56" stroke="${hue}" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M28 34c-7-10-14-14-14-21a14 14 0 1 1 28 0c0 7-7 11-14 21Z" fill="${hue}" opacity=".9" transform="translate(0,4) scale(.82) translate(6,2)"/>
+    <circle cx="28" cy="16" r="4" fill="#0B1020" opacity=".8"/></svg>`;
+}
+function renderHistory() {
+  const list = $("#histList");
+  const q = state.query.trim().toLowerCase();
+  const rows = HISTORY.filter(h => {
+    if (state.filter === "week") { if (h.group === "Last week") return false; }
+    else if (state.filter !== "all" && h.veh !== state.filter) return false;
+    if (q && !(h.name + " " + h.meta + " " + h.tag).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  let html = "", lastG = null;
+  for (const h of rows) {
+    if (h.group !== lastG) { html += `<div class="dgroup">${h.group}</div>`; lastG = h.group; }
+    html += `<div class="card lift hcard" data-goto="saved" role="button" tabindex="0">
+      <span class="hthumb">${thumbSvg(h.hue)}</span>
+      <span class="hbody"><b>${h.name}</b>
+        <span class="hmeta">${h.meta}</span>
+        <span class="htags"><span class="htag veh">${h.tag} · ${VEH_LABEL[h.veh]}</span><span class="htag">${h.durSub}</span></span>
+      </span>
+      <span class="hdur"><b>${h.dur}</b><span>parked</span></span>
+    </div>`;
+  }
+  list.innerHTML = html;
+  const empty = $("#histEmpty");
+  empty.classList.toggle("show", rows.length === 0);
+  if (rows.length === 0) {
+    $("#emptyTitle").textContent = q ? "Nothing found" : "No parking sessions yet";
+    $("#emptySub").textContent = q
+      ? `No spots match “${state.query}”. Try another place or vehicle.`
+      : "Your parking story starts with one tap of the orb.";
+  }
+}
+renderHistory();
+$("#histSearch").addEventListener("input", e => { state.query = e.target.value; renderHistory(); });
+$("#histFilters").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  $$("#histFilters .chip").forEach(c => c.classList.remove("on"));
+  b.classList.add("on");
+  state.filter = b.dataset.f;
+  renderHistory();
+  haptic(6);
+});
+
+/* ---------------- Vehicles ---------------- */
+const VEHICLES = [
+  { type: "car", name: "Tesla Model 3", plate: "ISB-742 · Pearl White", def: true,  sessions: 34, avg: "1h 48m", saved: "12.4 km" },
+  { type: "bike", name: "Yamaha MT-15", plate: "RIB-2210 · Ice Fluo",  def: false, sessions: 9,  avg: "52m",   saved: "3.1 km" },
+  { type: "bicycle", name: "Trek FX 2",  plate: "No plate · Matte Black", def: false, sessions: 4, avg: "1h 12m", saved: "0.9 km" }
+];
+function vehArt(type) {
+  if (type === "car") return `<svg width="58" height="40" viewBox="0 0 320 140"><path d="M30 102 C40 74 70 56 122 50 C168 45 210 49 244 61 C272 71 290 84 296 98 L297 104 C297 111 290 116 281 116 L46 116 C34 116 27 110 30 102 Z" fill="url(#carBody)"/><path d="M96 62 C120 54 158 52 190 58 C204 61 216 66 224 73 L210 76 C180 70 140 69 112 74 Z" fill="url(#carGlass)"/><circle cx="95" cy="116" r="19" fill="#0B1020" stroke="rgba(255,255,255,.3)" stroke-width="3"/><circle cx="232" cy="116" r="19" fill="#0B1020" stroke="rgba(255,255,255,.3)" stroke-width="3"/></svg>`;
+  if (type === "bike") return `<svg width="46" height="40" viewBox="0 0 24 24" fill="none" stroke="#8db4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 10h4.5l3 7M9 10 8 7h2.5M13 10l1.5-3h2l1 3" stroke="#7FA8FF"/></svg>`;
+  return `<svg width="46" height="40" viewBox="0 0 24 24" fill="none" stroke="#7CFFB2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.4"/><circle cx="18.5" cy="17" r="3.4"/><path d="M5.5 17 10 9h6M10 9 8.5 6h3M16 9l2.5 8M10 9l3 8h-7.5"/></svg>`;
+}
+function renderVehicles() {
+  $("#vehicleList").innerHTML = VEHICLES.map(v => `
+    <div class="card lift vehicle-card">
+      <div class="vc-top">
+        <span class="vart">${vehArt(v.type)}</span>
+        <span class="vc-info">
+          <b>${v.name} ${v.def ? '<span class="default-badge">Default</span>' : ""}</b>
+          <span>${v.plate}</span>
+        </span>
+        <button class="iconbtn" style="width:38px;height:38px;border-radius:13px" data-toast="Vehicle options — demo" aria-label="Options for ${v.name}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+        </button>
+      </div>
+      <div class="vstats">
+        <span class="vstat"><b>${v.sessions}</b><span>sessions</span></span>
+        <span class="vstat"><b>${v.avg}</b><span>avg stay</span></span>
+        <span class="vstat"><b>${v.saved}</b><span>walked back</span></span>
+      </div>
+    </div>`).join("");
+}
+renderVehicles();
+
+/* add-vehicle sheet */
+let newType = "car";
+const sheet = $("#addSheet"), veil = $("#sheetVeil");
+function openSheet() { sheet.classList.add("show"); veil.classList.add("show"); haptic(8); }
+function closeSheet() { sheet.classList.remove("show"); veil.classList.remove("show"); }
+$("#addVehicleBtn").addEventListener("click", openSheet);
+$("#addVehicleTop").addEventListener("click", openSheet);
+veil.addEventListener("click", closeSheet);
+$("#typeRow").addEventListener("click", e => {
+  const b = e.target.closest(".type-opt"); if (!b) return;
+  $$("#typeRow .type-opt").forEach(o => o.classList.remove("on"));
+  b.classList.add("on");
+  newType = b.dataset.type;
+});
+$("#saveVehicle").addEventListener("click", () => {
+  const name = $("#vName").value.trim() || (newType === "car" ? "My Car" : newType === "bike" ? "My Bike" : "My Bicycle");
+  VEHICLES.push({ type: newType, name, plate: $("#vPlate").value.trim() || "Unregistered", def: false, sessions: 0, avg: "—", saved: "0 km" });
+  renderVehicles();
+  closeSheet();
+  $("#vName").value = ""; $("#vPlate").value = "";
+  toast(`${name} added to your garage`);
+  haptic([10, 40, 20]);
+});
+
+/* keyboard affordance for card-buttons */
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-goto][role=button]")) {
+    e.preventDefault(); goto(e.target.dataset.goto);
+  }
+});
+</script>
+</body>
+</html>
