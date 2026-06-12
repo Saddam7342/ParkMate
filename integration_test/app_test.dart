@@ -1,0 +1,50 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:parkmate/main.dart' as app;
+
+/// End-to-end smoke + journey scaffolding.
+///
+/// Run on a device/emulator:
+///   flutter test integration_test/app_test.dart
+///
+/// NOTE: ambient animations repeat forever, so [pumpAndSettle] will
+/// time out — drive the UI with fixed `pump(Duration)` steps instead.
+/// Flows that require OS permissions (GPS, camera, mic, notifications)
+/// must be granted on the device first, or stubbed via a test flavour.
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  group('App boot', () {
+    testWidgets('launches to the Home screen', (tester) async {
+      await app.main();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(find.text("I've Parked"), findsOneWidget);
+    });
+  });
+
+  // ───────────────────────── Journey checklist ─────────────────────────
+  // The following flows are specified here as the integration contract.
+  // They are device-dependent (permissions / sensors) and are intended to
+  // run in CI against an emulator with permissions pre-granted.
+  //
+  // 1. SAVE PARKING FLOW
+  //    Home → tap orb → (GPS fix) → Parking Saved shows the captured spot
+  //    → spot is persisted (survives restart).
+  // 2. FIND VEHICLE FLOW
+  //    Saved → "Take Me Back" → Find → compass + live distance render →
+  //    "Google Maps" opens the external app.
+  // 3. VEHICLE MANAGEMENT FLOW
+  //    Garage → "Add a vehicle" → pick type, enter name/plate → Save →
+  //    card appears and persists.
+  // 4. HISTORY FLOW
+  //    Save two spots → History lists both, grouped by date; search/filter
+  //    narrow the list.
+  // 5. NOTIFICATION FLOW
+  //    Save with a meter → expiry reminder is scheduled; Profile toggle
+  //    requests permission and persists.
+  // 6. SETTINGS FLOW
+  //    Profile → toggle reminders / change lead time / units → values
+  //    persist across restart.
+}

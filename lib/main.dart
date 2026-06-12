@@ -5,11 +5,22 @@ import 'package:get/get.dart';
 import 'app/bindings/initial_binding.dart';
 import 'app/core/animation/app_transitions.dart';
 import 'app/core/theme/app_theme.dart';
+import 'app/data/services/notification_service.dart';
+import 'app/data/services/storage_service.dart';
 import 'app/routes/app_pages.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
+
+  // Initialise async services before the first frame, then register
+  // them as ready singletons for InitialBinding to depend on.
+  Get.put<StorageService>(await StorageService().init(), permanent: true);
+  Get.put<NotificationService>(
+    await NotificationService().init(),
+    permanent: true,
+  );
+
   runApp(const ParkMateApp());
 }
 
@@ -21,7 +32,7 @@ class ParkMateApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'ParkMate',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark, // dark-only product
+      theme: AppTheme.dark,
       initialBinding: InitialBinding(),
       initialRoute: AppPages.initial,
       getPages: AppPages.routes,
