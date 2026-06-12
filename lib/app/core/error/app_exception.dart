@@ -44,16 +44,6 @@ class NotificationException extends AppException {
   const NotificationException(super.message, [super.cause]);
 }
 
-/// Capturing a photo failed.
-class CameraException extends AppException {
-  const CameraException(super.message, [super.cause]);
-}
-
-/// Recording or playing audio failed.
-class AudioException extends AppException {
-  const AudioException(super.message, [super.cause]);
-}
-
 /// Launching an external maps app failed.
 class MapsException extends AppException {
   const MapsException(super.message, [super.cause]);

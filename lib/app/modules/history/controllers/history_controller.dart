@@ -91,9 +91,7 @@ class HistoryController extends GetxController {
         place: s.displayPlace,
         meta: s.displayDetail,
         duration: ageShort(s.savedAt),
-        durationSub: s.hasPhoto
-            ? 'photo'
-            : (s.hasVoiceNote ? 'voice' : 'saved'),
+        durationSub: s.isActive ? 'active' : 'completed',
         kind: kind,
         tag: v?.shortName ?? 'Vehicle',
         hue: _hueFor(kind),

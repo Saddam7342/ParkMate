@@ -9,8 +9,8 @@ import '../controllers/parking_saved_controller.dart';
 import '../widgets/widgets.dart';
 
 /// Parking Saved confirmation screen — shown after a spot is saved.
-/// A success hero over the saved location, the captured photo + voice
-/// note, and the "Take Me Back" / "Done" actions pinned to the bottom.
+/// A success hero over the saved location and the "Take Me Back" /
+/// "Done" actions pinned to the bottom.
 class ParkingSavedView extends GetView<ParkingSavedController> {
   const ParkingSavedView({super.key});
 
@@ -47,11 +47,6 @@ class ParkingSavedView extends GetView<ParkingSavedController> {
                               slot: controller.slot,
                             ),
                           ),
-                        ),
-                        const SizedBox(height: AppSpacing.gridGap),
-                        FadeInAnimation(
-                          delay: const Duration(milliseconds: 350),
-                          child: _mediaRow(),
                         ),
                         const Spacer(),
                         const SizedBox(height: AppSpacing.xl),
@@ -96,40 +91,6 @@ class ParkingSavedView extends GetView<ParkingSavedController> {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _mediaRow() {
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            flex: 125,
-            child: Obx(
-              () => ParkingPhotoCard(
-                levelLabel: controller.photoLevel,
-                slotLabel: controller.photoSlot,
-                imagePath: controller.photoPath,
-                onTap: controller.capturePhoto,
-              ),
-            ),
-          ),
-          const SizedBox(width: 13),
-          Expanded(
-            flex: 100,
-            child: Obx(
-              () => VoiceNoteCard(
-                playing: controller.isPlaying.value,
-                recording: controller.isRecording.value,
-                hasNote: controller.hasVoice,
-                duration: controller.voiceDuration,
-                onToggle: controller.toggleVoice,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 

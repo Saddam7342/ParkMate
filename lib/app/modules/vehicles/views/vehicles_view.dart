@@ -23,7 +23,7 @@ class VehiclesView extends GetView<VehiclesController> {
               AppSpacing.screenH,
               AppSpacing.xs,
               AppSpacing.screenH,
-              AppSpacing.xl,
+              AppSpacing.screenBottom,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -72,7 +72,7 @@ class VehiclesView extends GetView<VehiclesController> {
           ),
         AddVehicleButton(onTap: () => _openAddSheet(context)),
         const SizedBox(height: AppSpacing.md + 2),
-        const _EmergencyCard(),
+        _EmergencyCard(items: controller.emergencyItems),
       ],
     );
   }
@@ -82,9 +82,12 @@ class VehiclesView extends GetView<VehiclesController> {
   }
 }
 
-/// The emergency-information card (`.emg-card`) — static reference data.
+/// The emergency-information card (`.emg-card`), driven by the default
+/// vehicle.
 class _EmergencyCard extends StatelessWidget {
-  const _EmergencyCard();
+  const _EmergencyCard({required this.items});
+
+  final List<EmergencyItem> items;
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +109,7 @@ class _EmergencyCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.sm + 1),
-          for (final item in VehiclesController.emergency)
+          for (final item in items)
             _EmergencyRow(label: item.label, value: item.value),
         ],
       ),

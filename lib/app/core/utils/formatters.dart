@@ -84,14 +84,18 @@ extension ParkingSpotDisplay on ParkingSpot {
     return coordsLabel(latitude, longitude);
   }
 
-  /// Secondary detail line for list rows.
+  /// Secondary detail line for list rows: address or floor/slot, else
+  /// coordinates as a last resort.
   String get displayDetail {
     final parts = <String>[
       if (floor != null && floor!.isNotEmpty) floor!,
       if (slot != null && slot!.isNotEmpty) slot!,
-      if (hasPhoto) 'photo',
-      if (hasVoiceNote) 'voice note',
     ];
-    return parts.isEmpty ? coordsLabel(latitude, longitude) : parts.join(' · ');
+    if (parts.isNotEmpty) return parts.join(' · ');
+    if (address != null && address!.isNotEmpty) return address!;
+    return coordsLabel(latitude, longitude);
   }
+
+  /// The raw coordinates, for the secondary details section.
+  String get coordinates => coordsLabel(latitude, longitude);
 }

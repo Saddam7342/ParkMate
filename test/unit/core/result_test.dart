@@ -36,8 +36,8 @@ void main() {
     });
 
     test('passes AppException through untouched', () async {
-      final r = await guard<int>(() async => throw const CameraException('x'));
-      expect(r.errorOrNull, isA<CameraException>());
+      final r = await guard<int>(() async => throw const MapsException('x'));
+      expect(r.errorOrNull, isA<MapsException>());
     });
 
     test('wraps unknown errors as UnexpectedException', () async {

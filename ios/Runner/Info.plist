@@ -49,11 +49,5 @@
 	     app hard-crashes + is auto-rejected without these). -->
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>ParkMate uses your location to save where you parked and guide you back to your vehicle.</string>
-	<key>NSCameraUsageDescription</key>
-	<string>ParkMate uses the camera so you can snap a photo of your parking spot.</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>ParkMate uses the microphone to record a short voice note about your parking spot.</string>
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>ParkMate saves parking-spot photos you capture.</string>
 </dict>
 </plist>

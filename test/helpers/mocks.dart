@@ -21,20 +21,12 @@ class MockSettingsRepository extends Mock implements SettingsRepository {}
 /// use a recording fake that subclasses the real service instead.
 class FakePermissionService extends PermissionService {
   int notificationRequests = 0;
-  int cameraChecks = 0;
-  int micChecks = 0;
 
   @override
   Future<bool> requestNotifications() async {
     notificationRequests++;
     return true;
   }
-
-  @override
-  Future<void> ensureCamera() async => cameraChecks++;
-
-  @override
-  Future<void> ensureMicrophone() async => micChecks++;
 }
 
 /// Registers fallback values for `any()` matchers on non-primitive args.

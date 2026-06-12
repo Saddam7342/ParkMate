@@ -14,6 +14,8 @@ import 'package:parkmate/app/data/repositories/vehicle_repository.dart';
 import 'package:parkmate/app/data/services/compass_service.dart';
 import 'package:parkmate/app/data/services/location_service.dart';
 import 'package:parkmate/app/data/services/maps_service.dart';
+import 'package:parkmate/app/modules/find_vehicle/widgets/found_vehicle_dialog.dart';
+import 'package:parkmate/app/modules/shell/controllers/shell_controller.dart';
 
 /// Find Vehicle view-model — real wayfinding back to the saved spot.
 ///
@@ -140,13 +142,37 @@ class FindVehicleController extends GetxController {
       : 'Waiting for GPS';
 
   // ───────────────────────── Actions ─────────────────────────────
-  void onBack() => Get.back<void>();
+  void onBack() => _goHome();
 
   void onStartAr() => _snack('AR navigation is coming soon.');
 
-  void onFound() {
-    _snack('Glad you found it!');
-    Get.back<void>();
+  /// "I Found My Vehicle" — confirm, then complete the active session so
+  /// Home returns to its non-parked state. The spot remains in history.
+  Future<void> onFound() async {
+    final spot = _spot.value;
+    if (spot == null) {
+      _goHome();
+      return;
+    }
+    final confirmed = await Get.dialog<bool>(const FoundVehicleDialog());
+    if (confirmed != true) return;
+
+    final result = await _parking.complete(spot);
+    result.when(
+      ok: (_) {
+        _snack('Parking session completed.');
+        _goHome();
+      },
+      err: (e) => _snack(e.message),
+    );
+  }
+
+  void _goHome() {
+    if (Get.isRegistered<ShellController>()) {
+      Get.find<ShellController>().changeTab(ShellController.home);
+    } else {
+      Get.back<void>();
+    }
   }
 
   Future<void> onMapOption(String option) async {

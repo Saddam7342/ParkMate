@@ -22,9 +22,15 @@ class ParkingRepository {
     });
   }
 
-  /// The most recent spot, or null if the garage history is empty.
+  /// The current **active** parking session (most recent un-completed
+  /// spot), or null if the vehicle is not currently parked.
   Result<ParkingSpot?> current() {
-    return history().map((spots) => spots.isEmpty ? null : spots.first);
+    return history().map((spots) {
+      for (final spot in spots) {
+        if (spot.isActive) return spot;
+      }
+      return null;
+    });
   }
 
   /// Persists [spot] (insert or update).
@@ -32,6 +38,19 @@ class ParkingRepository {
     return guard(() async {
       await _storage.putParking(spot.id, spot.toJson());
       return spot;
+    });
+  }
+
+  /// Marks a session completed (the user found the vehicle). The spot
+  /// stays in history; it just stops being the active session.
+  Future<Result<ParkingSpot>> complete(ParkingSpot spot) {
+    return guard(() async {
+      final done = spot.copyWith(
+        status: ParkingStatus.completed,
+        completedAt: DateTime.now(),
+      );
+      await _storage.putParking(done.id, done.toJson());
+      return done;
     });
   }
 

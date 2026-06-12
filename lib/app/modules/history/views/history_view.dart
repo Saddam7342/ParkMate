@@ -24,7 +24,7 @@ class HistoryView extends GetView<HistoryController> {
                   AppSpacing.screenH,
                   AppSpacing.xs,
                   AppSpacing.screenH,
-                  AppSpacing.xl,
+                  AppSpacing.screenBottom,
                 ),
                 sliver: SliverList(
                   delegate: SliverChildListDelegate([

@@ -24,7 +24,7 @@ class FindVehicleView extends GetView<FindVehicleController> {
               AppSpacing.screenH,
               AppSpacing.xs,
               AppSpacing.screenH,
-              AppSpacing.xl,
+              AppSpacing.screenBottom,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -47,9 +47,14 @@ class FindVehicleView extends GetView<FindVehicleController> {
                     final rel = controller.relativeBearingDeg;
                     return Column(
                       children: [
-                        CompassWidget(
-                          headingDeg: heading,
-                          relativeBearingDeg: rel,
+                        // scaleDown so the fixed-size compass never
+                        // overflows on narrow (≤320dp) screens.
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: CompassWidget(
+                            headingDeg: heading,
+                            relativeBearingDeg: rel,
+                          ),
                         ),
                         const SizedBox(height: AppSpacing.xs),
                         DistanceCounter(meters: controller.distanceMeters.value),
@@ -97,7 +102,7 @@ class FindVehicleView extends GetView<FindVehicleController> {
                     child: Padding(
                       padding: const EdgeInsets.all(AppSpacing.xs),
                       child: Text(
-                        'I can see my vehicle',
+                        'I Found My Vehicle',
                         style: AppTextStyles.caption.copyWith(
                           fontWeight: FontWeight.w700,
                           color: AppColors.textTertiary,

@@ -21,20 +21,7 @@ class HomeView extends GetView<HomeController> {
       body: GradientBackground(
         child: SafeArea(
           bottom: false,
-          child: Stack(
-            children: [
-              _content(),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Obx(
-                  () => BottomNavigation(
-                    currentIndex: controller.navIndex.value,
-                    onTap: controller.onNavTap,
-                  ),
-                ),
-              ),
-            ],
-          ),
+          child: _content(),
         ),
       ),
     );
@@ -60,16 +47,6 @@ class HomeView extends GetView<HomeController> {
               name: controller.greetingName,
               initial: controller.userInitial,
               onAvatarTap: controller.onAvatarPressed,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.md),
-
-          // ── Weather pill ──
-          _stagger(
-            1,
-            WeatherWidget(
-              temperature: controller.temperature,
-              summary: controller.weatherSummary,
             ),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -122,12 +99,13 @@ class HomeView extends GetView<HomeController> {
   }
 
   Widget _widgetRow() {
+    // Equal width (1:1 flex), equal height (stretch + IntrinsicHeight),
+    // perfectly aligned — symmetric across screen sizes.
     return IntrinsicHeight(
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
-            flex: 118,
             child: DistanceWidget(
               meters: controller.distanceMeters,
               caption: controller.distanceCaption,
@@ -135,17 +113,11 @@ class HomeView extends GetView<HomeController> {
             ),
           ),
           const SizedBox(width: AppSpacing.gridGap),
-          // The timer sits slightly lower than the distance card — the
-          // design's deliberate vertical rhythm (`translateY(10px)`).
           Expanded(
-            flex: 95,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: ParkingTimerWidget(
-                progress: controller.timerProgress,
-                timeLabel: controller.timerLabel,
-                caption: controller.timerCaption,
-              ),
+            child: ParkingTimerWidget(
+              progress: controller.timerProgress,
+              timeLabel: controller.timerLabel,
+              caption: controller.timerCaption,
             ),
           ),
         ],

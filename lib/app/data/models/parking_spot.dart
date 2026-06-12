@@ -1,5 +1,15 @@
-/// A saved parking location with its captured context (GPS, optional
-/// floor/slot, photo and voice note) and meter timing.
+/// Whether a parking session is ongoing or finished.
+enum ParkingStatus {
+  active,
+  completed;
+
+  static ParkingStatus fromName(String? name) => ParkingStatus.values.firstWhere(
+        (s) => s.name == name,
+        orElse: () => ParkingStatus.active,
+      );
+}
+
+/// A saved parking location with its meter timing and lifecycle status.
 class ParkingSpot {
   const ParkingSpot({
     required this.id,
@@ -11,11 +21,10 @@ class ParkingSpot {
     this.floor,
     this.slot,
     this.note,
-    this.photoPath,
-    this.voiceNotePath,
-    this.voiceDurationSeconds = 0,
     this.expiresAt,
     this.vehicleId,
+    this.status = ParkingStatus.active,
+    this.completedAt,
   });
 
   final String id;
@@ -29,18 +38,19 @@ class ParkingSpot {
   final String? slot;
   final String? note;
 
-  final String? photoPath;
-  final String? voiceNotePath;
-  final int voiceDurationSeconds;
-
   /// When the meter / parking permit runs out, if known.
   final DateTime? expiresAt;
 
   /// The vehicle parked here, if assigned.
   final String? vehicleId;
 
-  bool get hasPhoto => photoPath != null && photoPath!.isNotEmpty;
-  bool get hasVoiceNote => voiceNotePath != null && voiceNotePath!.isNotEmpty;
+  /// Lifecycle: active while parked, completed once the user returns.
+  final ParkingStatus status;
+
+  /// When the session was completed (the user found the vehicle).
+  final DateTime? completedAt;
+
+  bool get isActive => status == ParkingStatus.active;
 
   ParkingSpot copyWith({
     String? placeName,
@@ -48,11 +58,10 @@ class ParkingSpot {
     String? floor,
     String? slot,
     String? note,
-    String? photoPath,
-    String? voiceNotePath,
-    int? voiceDurationSeconds,
     DateTime? expiresAt,
     String? vehicleId,
+    ParkingStatus? status,
+    DateTime? completedAt,
   }) {
     return ParkingSpot(
       id: id,
@@ -64,11 +73,10 @@ class ParkingSpot {
       floor: floor ?? this.floor,
       slot: slot ?? this.slot,
       note: note ?? this.note,
-      photoPath: photoPath ?? this.photoPath,
-      voiceNotePath: voiceNotePath ?? this.voiceNotePath,
-      voiceDurationSeconds: voiceDurationSeconds ?? this.voiceDurationSeconds,
       expiresAt: expiresAt ?? this.expiresAt,
       vehicleId: vehicleId ?? this.vehicleId,
+      status: status ?? this.status,
+      completedAt: completedAt ?? this.completedAt,
     );
   }
 
@@ -82,11 +90,10 @@ class ParkingSpot {
         'floor': floor,
         'slot': slot,
         'note': note,
-        'photoPath': photoPath,
-        'voiceNotePath': voiceNotePath,
-        'voiceDurationSeconds': voiceDurationSeconds,
         'expiresAt': expiresAt?.toIso8601String(),
         'vehicleId': vehicleId,
+        'status': status.name,
+        'completedAt': completedAt?.toIso8601String(),
       };
 
   factory ParkingSpot.fromJson(Map<String, dynamic> json) => ParkingSpot(
@@ -99,12 +106,13 @@ class ParkingSpot {
         floor: json['floor'] as String?,
         slot: json['slot'] as String?,
         note: json['note'] as String?,
-        photoPath: json['photoPath'] as String?,
-        voiceNotePath: json['voiceNotePath'] as String?,
-        voiceDurationSeconds: (json['voiceDurationSeconds'] as num?)?.toInt() ?? 0,
         expiresAt: json['expiresAt'] == null
             ? null
             : DateTime.parse(json['expiresAt'] as String),
         vehicleId: json['vehicleId'] as String?,
+        status: ParkingStatus.fromName(json['status'] as String?),
+        completedAt: json['completedAt'] == null
+            ? null
+            : DateTime.parse(json['completedAt'] as String),
       );
 }

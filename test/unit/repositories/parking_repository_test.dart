@@ -59,6 +59,46 @@ void main() {
       when(storage.readParking).thenReturn([]);
       expect(repo.current().valueOrNull, isNull);
     });
+
+    test('ignores completed sessions (active vs completed state)', () {
+      final completed = ParkingSpot(
+        id: 'done',
+        latitude: 1,
+        longitude: 2,
+        savedAt: DateTime.utc(2026, 6, 15),
+        status: ParkingStatus.completed,
+      ).toJson();
+      when(storage.readParking).thenReturn([
+        completed,
+        spotJson('older-active', DateTime.utc(2026, 3, 15)),
+      ]);
+      // Newest is completed → current() returns the older active one.
+      expect(repo.current().valueOrNull!.id, 'older-active');
+    });
+
+    test('returns null when all sessions are completed', () {
+      final completed = ParkingSpot(
+        id: 'done',
+        latitude: 1,
+        longitude: 2,
+        savedAt: DateTime.utc(2026, 6, 15),
+        status: ParkingStatus.completed,
+      ).toJson();
+      when(storage.readParking).thenReturn([completed]);
+      expect(repo.current().valueOrNull, isNull);
+    });
+  });
+
+  group('complete', () {
+    test('marks the session completed and persists it', () async {
+      when(() => storage.putParking(any(), any())).thenAnswer((_) async {});
+      final spot = ParkingSpot(
+        id: 'p1', latitude: 1, longitude: 2, savedAt: DateTime.utc(2026, 6, 15));
+      final result = await repo.complete(spot);
+      expect(result.valueOrNull!.status, ParkingStatus.completed);
+      expect(result.valueOrNull!.completedAt, isNotNull);
+      verify(() => storage.putParking('p1', any())).called(1);
+    });
   });
 
   group('save', () {

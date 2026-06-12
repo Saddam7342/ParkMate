@@ -29,7 +29,7 @@ class ProfileController extends GetxController {
   final String proTag = 'PARKMATE PRO';
   final String proTitle = 'Park smarter, worry less';
   final String proBody =
-      'AR navigation, unlimited photo history and smart expiry alerts.';
+      'AR navigation, full parking history and smart expiry alerts.';
   final String proCta = 'Try free for 14 days';
 
   // ─────────────────── Persisted reactive settings ───────────────

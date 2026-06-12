@@ -4,6 +4,7 @@ library;
 
 export 'ar_navigation_button.dart';
 export 'compass_widget.dart';
+export 'found_vehicle_dialog.dart';
 export 'direction_arrow.dart';
 export 'distance_counter.dart';
 export 'navigation_options_card.dart';

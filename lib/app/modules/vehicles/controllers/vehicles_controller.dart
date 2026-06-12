@@ -83,10 +83,20 @@ class VehiclesController extends GetxController {
       Get.snackbar('Garage', message, snackPosition: SnackPosition.BOTTOM);
 
   // ───────────────────────── Emergency info ──────────────────────
-  static const List<EmergencyItem> emergency = [
-    (label: 'Registration', value: 'ISB-742 · Tesla Model 3'),
-    (label: 'Insurance', value: 'EFU Auto · POL-99281'),
-    (label: 'Expiry', value: '14 Mar 2027'),
-    (label: 'Emergency contact', value: 'Hamza · +92 300 1234567'),
-  ];
+  /// Derived from the default vehicle. Insurance/expiry/contact have no
+  /// data model yet, so they read "Not set" rather than showing fakes.
+  List<EmergencyItem> get emergencyItems {
+    final v = vehicles.isEmpty
+        ? null
+        : vehicles.firstWhere((e) => e.isDefault, orElse: () => vehicles.first);
+    return [
+      (
+        label: 'Registration',
+        value: v == null ? 'No vehicle' : '${v.plate} · ${v.name}',
+      ),
+      (label: 'Insurance', value: 'Not set'),
+      (label: 'Expiry', value: 'Not set'),
+      (label: 'Emergency contact', value: 'Not set'),
+    ];
+  }
 }

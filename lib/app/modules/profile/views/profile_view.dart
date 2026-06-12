@@ -23,7 +23,7 @@ class ProfileView extends GetView<ProfileController> {
               AppSpacing.screenH,
               AppSpacing.md,
               AppSpacing.screenH,
-              AppSpacing.xl,
+              AppSpacing.screenBottom,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

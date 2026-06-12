@@ -67,15 +67,16 @@ class GlassBottomNavigation extends StatelessWidget {
                 border: Border.all(color: AppColors.strokeHi),
               ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   for (var i = 0; i < items.length; i++)
-                    _NavButton(
-                      item: items[i],
-                      selected: i == currentIndex,
-                      activeColor: activeColor,
-                      inactiveColor: inactiveColor,
-                      onTap: () => onTap(i),
+                    Expanded(
+                      child: _NavButton(
+                        item: items[i],
+                        selected: i == currentIndex,
+                        activeColor: activeColor,
+                        inactiveColor: inactiveColor,
+                        onTap: () => onTap(i),
+                      ),
                     ),
                 ],
               ),

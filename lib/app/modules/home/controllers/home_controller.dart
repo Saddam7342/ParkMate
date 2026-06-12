@@ -11,9 +11,11 @@ import 'package:parkmate/app/data/models/vehicle.dart';
 import 'package:parkmate/app/data/repositories/parking_repository.dart';
 import 'package:parkmate/app/data/repositories/settings_repository.dart';
 import 'package:parkmate/app/data/repositories/vehicle_repository.dart';
+import 'package:parkmate/app/data/services/geocoding_service.dart';
 import 'package:parkmate/app/data/services/haptic_service.dart';
 import 'package:parkmate/app/data/services/location_service.dart';
 import 'package:parkmate/app/data/services/notification_service.dart';
+import 'package:parkmate/app/modules/shell/controllers/shell_controller.dart';
 import 'package:parkmate/app/routes/app_pages.dart';
 
 /// Home screen view-model — now backed by real repositories/services.
@@ -26,6 +28,7 @@ class HomeController extends GetxController {
   final ParkingRepository _parking = Get.find();
   final VehicleRepository _vehicles = Get.find();
   final LocationService _location = Get.find();
+  final GeocodingService _geocoding = Get.find();
   final NotificationService _notifications = Get.find();
   final SettingsRepository _settings = Get.find();
   final HapticService _haptic = Get.find();
@@ -59,7 +62,6 @@ class HomeController extends GetxController {
   final RxList<ParkingSpot> recentSpots = <ParkingSpot>[].obs;
   final RxnInt distanceMetersRx = RxnInt();
   final RxBool saving = false.obs;
-  final RxInt navIndex = 0.obs;
 
   /// Bumped on a timer so time-relative getters re-evaluate under Obx.
   final RxInt tick = 0.obs;
@@ -74,6 +76,20 @@ class HomeController extends GetxController {
     _load();
     _refreshDistance();
     _ticker = Timer.periodic(const Duration(seconds: 20), (_) => tick.value++);
+
+    // Refresh whenever the Home tab is re-selected (e.g. after a session
+    // is completed on Find, or a vehicle is added in Garage).
+    if (Get.isRegistered<ShellController>()) {
+      ever<int>(Get.find<ShellController>().currentIndex, (index) {
+        if (index == ShellController.home) reload();
+      });
+    }
+  }
+
+  /// Re-reads the active spot, recent list and distance.
+  void reload() {
+    _load();
+    _refreshDistance();
   }
 
   @override
@@ -212,6 +228,9 @@ class HomeController extends GetxController {
           ? null
           : vehicles.firstWhere((v) => v.isDefault, orElse: () => vehicles.first);
 
+      // Best-effort reverse geocode so the spot reads as a place name.
+      final place = await _geocoding.lookup(pos.latitude, pos.longitude);
+
       final spot = ParkingSpot(
         id: _uuid.v4(),
         latitude: pos.latitude,
@@ -219,6 +238,8 @@ class HomeController extends GetxController {
         savedAt: now,
         expiresAt: now.add(_defaultMeter),
         vehicleId: defaultVehicle?.id,
+        placeName: place?.placeName,
+        address: place?.address,
       );
 
       final result = await _parking.save(spot);
@@ -230,8 +251,7 @@ class HomeController extends GetxController {
           await _refreshDistance();
           await _scheduleReminder(saved);
           await Get.toNamed<void>(AppRoutes.parkingSaved);
-          // Refresh on return (photo/voice may have been added).
-          _load();
+          _load(); // refresh on return
         },
         err: (e) async => _snack(e.message),
       );
@@ -257,32 +277,23 @@ class HomeController extends GetxController {
   }
 
   // ───────────────────────── Navigation ──────────────────────────
-  static const List<String> _tabRoutes = [
-    AppRoutes.home,
-    AppRoutes.findVehicle,
-    AppRoutes.history,
-    AppRoutes.vehicles,
-    AppRoutes.profile,
-  ];
-
-  void onNavTap(int index) {
-    navIndex.value = index;
-    if (index == 0) return;
-    Get.toNamed<void>(_tabRoutes[index]);
+  void _goTab(int index) {
+    if (Get.isRegistered<ShellController>()) {
+      Get.find<ShellController>().changeTab(index);
+    }
   }
 
-  void onAvatarPressed() => Get.toNamed<void>(AppRoutes.profile);
+  void onAvatarPressed() => _goTab(ShellController.profile);
 
-  void onFindPressed() => Get.toNamed<void>(AppRoutes.findVehicle);
+  void onFindPressed() => _goTab(ShellController.find);
 
   void onVehicleCardPressed() {
     if (hasParked) Get.toNamed<void>(AppRoutes.parkingSaved);
   }
 
-  void onSeeAllRecent() => Get.toNamed<void>(AppRoutes.history);
+  void onSeeAllRecent() => _goTab(ShellController.history);
 
-  void onRecentPressed(RecentParking item) =>
-      Get.toNamed<void>(AppRoutes.history);
+  void onRecentPressed(RecentParking item) => _goTab(ShellController.history);
 
   void _snack(String message) =>
       Get.snackbar('ParkMate', message, snackPosition: SnackPosition.BOTTOM);
