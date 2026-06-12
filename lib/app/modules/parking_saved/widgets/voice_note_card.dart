@@ -6,27 +6,35 @@ import 'package:parkmate/app/core/animation/animations.dart';
 import 'package:parkmate/app/core/theme/app_theme.dart';
 import 'package:parkmate/app/widgets/widgets.dart';
 
-/// The saved voice note (`.voice-card`): a play/pause control beside an
-/// animated waveform, with the clip duration. When [playing] the bars
-/// dance and turn cyan; otherwise they rest in brand blue.
-///
-/// Playback is mocked — [playing] is UI state owned by the controller.
+/// The saved voice note (`.voice-card`): a play/record control beside an
+/// animated waveform, with the clip duration. The bars animate while
+/// [playing] or [recording]; the control glyph reflects the state.
 class VoiceNoteCard extends StatelessWidget {
   const VoiceNoteCard({
     super.key,
     required this.playing,
     required this.duration,
     required this.onToggle,
+    this.recording = false,
+    this.hasNote = true,
     this.barCount = 26,
   });
 
   final bool playing;
+
+  /// Whether a recording is currently in progress.
+  final bool recording;
+
+  /// Whether a note exists (drives play vs record affordance).
+  final bool hasNote;
+
   final String duration;
   final VoidCallback onToggle;
   final int barCount;
 
   @override
   Widget build(BuildContext context) {
+    final active = playing || recording;
     return LiquidGlassCard(
       padding: const EdgeInsets.fromLTRB(15, 15, 15, 13),
       child: Column(
@@ -37,10 +45,15 @@ class VoiceNoteCard extends StatelessWidget {
           const SizedBox(height: 10),
           Row(
             children: [
-              _PlayButton(playing: playing, onTap: onToggle),
+              _PlayButton(
+                playing: playing,
+                recording: recording,
+                hasNote: hasNote,
+                onTap: onToggle,
+              ),
               const SizedBox(width: 10),
               Expanded(
-                child: _Waveform(playing: playing, barCount: barCount),
+                child: _Waveform(playing: active, barCount: barCount),
               ),
             ],
           ),
@@ -59,10 +72,23 @@ class VoiceNoteCard extends StatelessWidget {
 }
 
 class _PlayButton extends StatelessWidget {
-  const _PlayButton({required this.playing, required this.onTap});
+  const _PlayButton({
+    required this.playing,
+    required this.recording,
+    required this.hasNote,
+    required this.onTap,
+  });
 
   final bool playing;
+  final bool recording;
+  final bool hasNote;
   final VoidCallback onTap;
+
+  IconData get _icon {
+    if (recording) return Icons.stop_rounded;
+    if (!hasNote) return Icons.mic_rounded;
+    return playing ? Icons.pause_rounded : Icons.play_arrow_rounded;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,16 +99,15 @@ class _PlayButton extends StatelessWidget {
         width: 38,
         height: 38,
         alignment: Alignment.center,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           shape: BoxShape.circle,
-          gradient: AppGradients.primaryButton,
+          gradient: recording
+              ? const LinearGradient(
+                  colors: [AppColors.danger, AppColors.dangerLight])
+              : AppGradients.primaryButton,
           boxShadow: AppShadows.accentGlowSm,
         ),
-        child: Icon(
-          playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-          size: 18,
-          color: AppColors.onAccent,
-        ),
+        child: Icon(_icon, size: 18, color: AppColors.onAccent),
       ),
     );
   }

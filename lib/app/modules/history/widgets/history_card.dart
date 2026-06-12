@@ -67,7 +67,7 @@ class HistoryCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 2),
-              const Text('parked', style: AppTextStyles.captionSm),
+              const Text('ago', style: AppTextStyles.captionSm),
             ],
           ),
         ],

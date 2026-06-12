@@ -1,25 +1,34 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
+import 'package:parkmate/app/core/animation/animations.dart';
 import 'package:parkmate/app/core/theme/app_theme.dart';
 
-/// The saved parking photo (`.photo-card`): a stylised garage scene
-/// reproduced from the design's SVG via [_GaragePainter], overlaid with
-/// a "LEVEL" badge and a "PHOTO" tag.
+/// The saved parking photo (`.photo-card`). Shows the captured image
+/// when [imagePath] is set; otherwise a stylised garage placeholder
+/// that, when [onTap] is provided, invites capturing a photo.
 class ParkingPhotoCard extends StatelessWidget {
   const ParkingPhotoCard({
     super.key,
     required this.levelLabel,
-    this.slotLabel = 'B-42',
-    this.tag = 'PHOTO',
+    this.slotLabel = '—',
+    this.imagePath,
+    this.onTap,
   });
 
   final String levelLabel;
   final String slotLabel;
-  final String tag;
+
+  /// Path to a captured image, or null to show the "add photo" placeholder.
+  final String? imagePath;
+  final VoidCallback? onTap;
+
+  bool get _hasImage => imagePath != null && imagePath!.isNotEmpty;
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
+    final card = ClipRRect(
       borderRadius: AppRadius.rMd,
       child: Container(
         constraints: const BoxConstraints(minHeight: 128),
@@ -31,7 +40,10 @@ class ParkingPhotoCard extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            CustomPaint(painter: _GaragePainter(slotLabel: slotLabel)),
+            if (_hasImage)
+              Image.file(File(imagePath!), fit: BoxFit.cover)
+            else
+              CustomPaint(painter: _GaragePainter(slotLabel: slotLabel)),
             // LEVEL badge (top-left).
             Positioned(
               left: 14,
@@ -65,7 +77,7 @@ class ParkingPhotoCard extends StatelessWidget {
                   border: Border.all(color: AppColors.stroke),
                 ),
                 child: Text(
-                  tag,
+                  _hasImage ? 'PHOTO' : 'ADD PHOTO',
                   style: AppTextStyles.micro.copyWith(letterSpacing: 0.8),
                 ),
               ),
@@ -74,6 +86,9 @@ class ParkingPhotoCard extends StatelessWidget {
         ),
       ),
     );
+
+    if (onTap == null) return card;
+    return ScaleTapAnimation(onTap: onTap, pressedScale: 0.97, child: card);
   }
 }
 

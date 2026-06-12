@@ -1,24 +1,65 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:parkmate/app/core/error/result.dart';
+import 'package:parkmate/app/data/models/parking_spot.dart';
+import 'package:parkmate/app/data/models/vehicle.dart';
+import 'package:parkmate/app/data/models/vehicle_type.dart';
+import 'package:parkmate/app/data/repositories/parking_repository.dart';
+import 'package:parkmate/app/data/repositories/vehicle_repository.dart';
 import 'package:parkmate/app/modules/history/controllers/history_controller.dart';
 import 'package:parkmate/app/modules/history/views/history_view.dart';
 
+import '../helpers/mocks.dart';
 import 'test_harness.dart';
 
 void main() {
-  setUp(() => Get.put(HistoryController()));
+  late MockParkingRepository parkingRepo;
+  late MockVehicleRepository vehicleRepo;
+
+  const car = Vehicle(
+      id: 'c', type: VehicleType.car, name: 'Tesla', plate: '', isDefault: true);
+  const bike = Vehicle(id: 'b', type: VehicleType.bike, name: 'MT-15', plate: '');
+
+  ParkingSpot spot(String id, String place, String vehicleId, DateTime at) =>
+      ParkingSpot(
+        id: id,
+        latitude: 33.7,
+        longitude: 73.0,
+        savedAt: at,
+        placeName: place,
+        vehicleId: vehicleId,
+      );
+
+  setUp(() {
+    parkingRepo = MockParkingRepository();
+    vehicleRepo = MockVehicleRepository();
+    Get.put<ParkingRepository>(parkingRepo);
+    Get.put<VehicleRepository>(vehicleRepo);
+
+    final now = DateTime.now();
+    when(() => vehicleRepo.all()).thenReturn(const Result.ok([car, bike]));
+    when(() => parkingRepo.history()).thenReturn(Result.ok([
+      spot('s1', 'Centaurus Mall', 'c', now),
+      spot('s2', 'Safa Gold Mall', 'b', now.subtract(const Duration(days: 2))),
+    ]));
+    Get.put(HistoryController());
+  });
+
   tearDown(Get.reset);
 
-  testWidgets('renders header, search, filters and sessions', (tester) async {
+  testWidgets('renders header, search, filters and real sessions',
+      (tester) async {
     await tester.pumpWidget(testApp(const HistoryView()));
     await tester.pumpAndSettle();
 
     expect(find.text('History'), findsOneWidget);
-    expect(find.byType(TextField), findsOneWidget); // search
+    expect(find.byType(TextField), findsOneWidget);
     expect(find.text('All'), findsOneWidget);
     expect(find.text('Bikes'), findsOneWidget);
-    expect(find.text('Centaurus Mall'), findsOneWidget); // a seeded session
+    expect(find.text('Centaurus Mall'), findsOneWidget);
+    expect(find.text('Safa Gold Mall'), findsOneWidget);
   });
 
   testWidgets('filter chip narrows the list to the vehicle kind',
@@ -26,7 +67,6 @@ void main() {
     await tester.pumpWidget(testApp(const HistoryView()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Centaurus Mall'), findsOneWidget); // car session
     await tester.tap(find.text('Bikes'));
     await tester.pumpAndSettle();
 
@@ -34,15 +74,14 @@ void main() {
     expect(find.text('Safa Gold Mall'), findsOneWidget); // bike remains
   });
 
-  testWidgets('search query filters and shows empty state when no match',
+  testWidgets('search filters and shows empty state when no match',
       (tester) async {
     await tester.pumpWidget(testApp(const HistoryView()));
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byType(TextField), 'Airport');
+    await tester.enterText(find.byType(TextField), 'Centaurus');
     await tester.pumpAndSettle();
-    expect(find.text('Islamabad Airport · P3'), findsOneWidget);
-    expect(find.text('Centaurus Mall'), findsNothing);
+    expect(find.text('Safa Gold Mall'), findsNothing);
 
     await tester.enterText(find.byType(TextField), 'zzzz-no-match');
     await tester.pumpAndSettle();

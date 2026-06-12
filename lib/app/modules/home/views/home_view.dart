@@ -77,13 +77,15 @@ class HomeView extends GetView<HomeController> {
           // ── Vehicle status ──
           _stagger(
             2,
-            VehicleStatusCard(
-              status: controller.vehicleStatus,
-              vehicleName: controller.vehicleName,
-              location: controller.vehicleLocation,
-              savedAgo: controller.savedAgo,
-              onTap: controller.onVehicleCardPressed,
-              onFindTap: controller.onFindPressed,
+            Obx(
+              () => VehicleStatusCard(
+                status: controller.vehicleStatus,
+                vehicleName: controller.vehicleName,
+                location: controller.vehicleLocation,
+                savedAgo: controller.savedAgo,
+                onTap: controller.onVehicleCardPressed,
+                onFindTap: controller.onFindPressed,
+              ),
             ),
           ),
           const SizedBox(height: AppSpacing.xl + 2),
@@ -100,16 +102,18 @@ class HomeView extends GetView<HomeController> {
           const SizedBox(height: AppSpacing.lg),
 
           // ── Distance + timer (asymmetric 1.18 : 0.95) ──
-          _stagger(4, _widgetRow()),
+          _stagger(4, Obx(_widgetRow)),
           const SizedBox(height: AppSpacing.md + 2),
 
           // ── Recent parking ──
           _stagger(
             5,
-            RecentParkingWidget(
-              items: controller.recent,
-              onSeeAll: controller.onSeeAllRecent,
-              onItemTap: controller.onRecentPressed,
+            Obx(
+              () => RecentParkingWidget(
+                items: controller.recent,
+                onSeeAll: controller.onSeeAllRecent,
+                onItemTap: controller.onRecentPressed,
+              ),
             ),
           ),
         ],

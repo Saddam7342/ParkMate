@@ -69,9 +69,11 @@ class FindVehicleView extends GetView<FindVehicleController> {
                 // ── Turn-by-turn hint ──
                 SlideUpAnimation(
                   delay: const Duration(milliseconds: 120),
-                  child: _TurnByTurnCard(
-                    instruction: controller.turnInstruction,
-                    detail: controller.turnDetail,
+                  child: Obx(
+                    () => _TurnByTurnCard(
+                      instruction: controller.turnInstruction,
+                      detail: controller.turnDetail,
+                    ),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),

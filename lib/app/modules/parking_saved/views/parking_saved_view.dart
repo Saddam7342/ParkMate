@@ -38,12 +38,14 @@ class ParkingSavedView extends GetView<ParkingSavedController> {
                         const SizedBox(height: AppSpacing.xl - 2),
                         FadeInAnimation(
                           delay: const Duration(milliseconds: 250),
-                          child: ParkingLocationCard(
-                            placeName: controller.placeName,
-                            address: controller.address,
-                            savedAt: controller.savedAt,
-                            floor: controller.floor,
-                            slot: controller.slot,
+                          child: Obx(
+                            () => ParkingLocationCard(
+                              placeName: controller.placeName,
+                              address: controller.address,
+                              savedAt: controller.savedAt,
+                              floor: controller.floor,
+                              slot: controller.slot,
+                            ),
                           ),
                         ),
                         const SizedBox(height: AppSpacing.gridGap),
@@ -104,7 +106,14 @@ class ParkingSavedView extends GetView<ParkingSavedController> {
         children: [
           Expanded(
             flex: 125,
-            child: ParkingPhotoCard(levelLabel: controller.photoLevel),
+            child: Obx(
+              () => ParkingPhotoCard(
+                levelLabel: controller.photoLevel,
+                slotLabel: controller.photoSlot,
+                imagePath: controller.photoPath,
+                onTap: controller.capturePhoto,
+              ),
+            ),
           ),
           const SizedBox(width: 13),
           Expanded(
@@ -112,8 +121,10 @@ class ParkingSavedView extends GetView<ParkingSavedController> {
             child: Obx(
               () => VoiceNoteCard(
                 playing: controller.isPlaying.value,
+                recording: controller.isRecording.value,
+                hasNote: controller.hasVoice,
                 duration: controller.voiceDuration,
-                onToggle: controller.togglePlay,
+                onToggle: controller.toggleVoice,
               ),
             ),
           ),

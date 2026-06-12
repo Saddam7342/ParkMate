@@ -33,6 +33,16 @@ class LocationService extends GetxService {
     return permission;
   }
 
+  /// The last cached fix, if any — does **not** prompt for permission.
+  /// Used for opportunistic distance display without interrupting the user.
+  Future<Position?> lastKnown() async {
+    try {
+      return await Geolocator.getLastKnownPosition();
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// A one-shot high-accuracy fix.
   Future<Position> current() async {
     await ensurePermission();
