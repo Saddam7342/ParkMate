@@ -21,7 +21,7 @@ class ParkingSavedView extends GetView<ParkingSavedController> {
         child: SafeArea(
           child: LayoutBuilder(
             builder: (context, constraints) {
-              return SingleChildScrollView(
+              return Padding(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.screenH,
                   AppSpacing.md,
@@ -49,7 +49,6 @@ class ParkingSavedView extends GetView<ParkingSavedController> {
                           ),
                         ),
                         const Spacer(),
-                        const SizedBox(height: AppSpacing.xl),
                         _ctaGroup(),
                       ],
                     ),
@@ -85,8 +84,7 @@ class ParkingSavedView extends GetView<ParkingSavedController> {
             child: Text(
               controller.successMessage,
               textAlign: TextAlign.center,
-              style: AppTextStyles.bodySm
-                  .copyWith(color: AppColors.textSecondary),
+              style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
             ),
           ),
         ),
@@ -110,8 +108,7 @@ class ParkingSavedView extends GetView<ParkingSavedController> {
             alignment: Alignment.center,
             child: Text(
               'Done',
-              style: AppTextStyles.button
-                  .copyWith(color: AppColors.textSecondary),
+              style: AppTextStyles.button.copyWith(color: AppColors.textSecondary),
             ),
           ),
         ),

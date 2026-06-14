@@ -18,14 +18,19 @@ class FoundVehicleDialog extends StatelessWidget {
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-        child: GlassContainer(
-          borderRadius: AppRadius.rXl,
-          fillColor: AppColors.dialogSurface,
-          strokeColor: AppColors.strokeHi,
-          sheen: true,
-          innerHighlight: true,
-          padding: const EdgeInsets.fromLTRB(24, 26, 24, 22),
-          child: Column(
+        // A dialog route has no Scaffold/Material ancestor, so bare Text
+        // would render with the default debug style (yellow, underlined).
+        // A transparent Material restores the design's text styling.
+        child: Material(
+          type: MaterialType.transparency,
+          child: GlassContainer(
+            borderRadius: AppRadius.rXl,
+            fillColor: AppColors.dialogSurface,
+            strokeColor: AppColors.strokeHi,
+            sheen: true,
+            innerHighlight: true,
+            padding: const EdgeInsets.fromLTRB(24, 26, 24, 22),
+            child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
@@ -79,6 +84,7 @@ class FoundVehicleDialog extends StatelessWidget {
                 ),
               ),
             ],
+            ),
           ),
         ),
       ),

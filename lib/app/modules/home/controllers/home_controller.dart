@@ -7,10 +7,8 @@ import 'package:uuid/uuid.dart';
 import 'package:parkmate/app/core/error/app_exception.dart';
 import 'package:parkmate/app/core/utils/formatters.dart';
 import 'package:parkmate/app/data/models/parking_spot.dart';
-import 'package:parkmate/app/data/models/vehicle.dart';
 import 'package:parkmate/app/data/repositories/parking_repository.dart';
 import 'package:parkmate/app/data/repositories/settings_repository.dart';
-import 'package:parkmate/app/data/repositories/vehicle_repository.dart';
 import 'package:parkmate/app/data/services/geocoding_service.dart';
 import 'package:parkmate/app/data/services/haptic_service.dart';
 import 'package:parkmate/app/data/services/location_service.dart';
@@ -26,7 +24,6 @@ import 'package:parkmate/app/routes/app_pages.dart';
 /// recent list, distance, meter countdown) is read from the repository.
 class HomeController extends GetxController {
   final ParkingRepository _parking = Get.find();
-  final VehicleRepository _vehicles = Get.find();
   final LocationService _location = Get.find();
   final GeocodingService _geocoding = Get.find();
   final NotificationService _notifications = Get.find();
@@ -58,7 +55,6 @@ class HomeController extends GetxController {
 
   // ─────────────────────── Reactive live state ───────────────────
   final Rxn<ParkingSpot> currentSpot = Rxn<ParkingSpot>();
-  final Rxn<Vehicle> spotVehicle = Rxn<Vehicle>();
   final RxList<ParkingSpot> recentSpots = <ParkingSpot>[].obs;
   final RxnInt distanceMetersRx = RxnInt();
   final RxBool saving = false.obs;
@@ -107,27 +103,13 @@ class HomeController extends GetxController {
 
   // ─────────────────────────── Loading ───────────────────────────
   void _load() {
-    final vehicles = _vehicles.all().valueOrNull ?? const [];
     currentSpot.value = _parking.current().valueOrNull;
-    spotVehicle.value = _vehicleFor(currentSpot.value, vehicles);
     _loadRecent();
   }
 
   void _loadRecent() {
     final all = _parking.history().valueOrNull ?? const [];
     recentSpots.assignAll(all.take(3));
-  }
-
-  Vehicle? _vehicleFor(ParkingSpot? spot, List<Vehicle> vehicles) {
-    if (vehicles.isEmpty) return null;
-    final id = spot?.vehicleId;
-    return vehicles.firstWhere(
-      (v) => v.id == id,
-      orElse: () => vehicles.firstWhere(
-        (v) => v.isDefault,
-        orElse: () => vehicles.first,
-      ),
-    );
   }
 
   Future<void> _refreshDistance() async {
@@ -146,24 +128,43 @@ class HomeController extends GetxController {
         .round();
   }
 
-  // ───────────────────── Vehicle status (display) ────────────────
+  // ───────────────────── Parking status (display) ────────────────
   bool get hasParked => currentSpot.value != null;
 
   String get vehicleStatus => hasParked ? 'Parked · Safe' : 'Not parked';
 
-  String get vehicleName => spotVehicle.value?.name ?? 'Your vehicle';
+  /// Headline for the status card — the saved place when parked.
+  String get statusTitle {
+    final spot = currentSpot.value;
+    return spot == null ? 'No active spot' : spot.displayPlace;
+  }
 
-  String get vehicleLocation {
+  String get statusLocation {
     final spot = currentSpot.value;
     return spot == null
         ? "Tap “I've Parked” to save your spot"
-        : spot.displayLocation;
+        : spot.displayAddress;
   }
 
   String get savedAgo {
     tick.value; // re-evaluate under Obx
     final spot = currentSpot.value;
     return spot == null ? '—' : timeAgo(spot.savedAt);
+  }
+
+  // ───────────────── Active parking panel (when parked) ──────────────
+  /// Place name of the active spot (shown in place of the park orb).
+  String get parkedPlace => currentSpot.value?.displayPlace ?? '';
+
+  /// Address / coordinates line for the active spot.
+  String get parkedAddress => currentSpot.value?.displayAddress ?? '';
+
+  /// Distance to the active spot, e.g. "120 m away" / "1.2 km away".
+  String get distanceLabel {
+    final m = distanceMetersRx.value;
+    if (m == null) return 'Locating…';
+    if (m >= 1000) return '${(m / 1000).toStringAsFixed(1)} km away';
+    return '$m m away';
   }
 
   // ──────────────────────── Distance widget ──────────────────────
@@ -223,10 +224,6 @@ class HomeController extends GetxController {
     try {
       final pos = await _location.current(); // permission flow + fix
       final now = DateTime.now();
-      final vehicles = _vehicles.all().valueOrNull ?? const [];
-      final defaultVehicle = vehicles.isEmpty
-          ? null
-          : vehicles.firstWhere((v) => v.isDefault, orElse: () => vehicles.first);
 
       // Best-effort reverse geocode so the spot reads as a place name.
       final place = await _geocoding.lookup(pos.latitude, pos.longitude);
@@ -237,7 +234,6 @@ class HomeController extends GetxController {
         longitude: pos.longitude,
         savedAt: now,
         expiresAt: now.add(_defaultMeter),
-        vehicleId: defaultVehicle?.id,
         placeName: place?.placeName,
         address: place?.address,
       );
@@ -246,7 +242,6 @@ class HomeController extends GetxController {
       await result.when(
         ok: (saved) async {
           currentSpot.value = saved;
-          spotVehicle.value = defaultVehicle;
           _loadRecent();
           await _refreshDistance();
           await _scheduleReminder(saved);

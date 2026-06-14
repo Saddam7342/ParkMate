@@ -14,14 +14,14 @@ void main() {
   });
 
   test('changeTab switches index and marks the tab visited (lazy)', () {
-    controller.changeTab(ShellController.vehicles);
-    expect(controller.currentIndex.value, ShellController.vehicles);
-    expect(controller.isVisited(ShellController.vehicles), isTrue);
+    controller.changeTab(ShellController.history);
+    expect(controller.currentIndex.value, ShellController.history);
+    expect(controller.isVisited(ShellController.history), isTrue);
 
     controller.changeTab(ShellController.find);
     expect(controller.currentIndex.value, ShellController.find);
     // Previously visited tabs stay visited (state preserved).
-    expect(controller.isVisited(ShellController.vehicles), isTrue);
+    expect(controller.isVisited(ShellController.history), isTrue);
   });
 
   test('out-of-range indices are ignored', () {

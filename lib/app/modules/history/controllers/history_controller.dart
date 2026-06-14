@@ -1,13 +1,9 @@
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
-import 'package:parkmate/app/core/theme/app_theme.dart';
 import 'package:parkmate/app/core/utils/formatters.dart';
 import 'package:parkmate/app/data/models/parking_spot.dart';
-import 'package:parkmate/app/data/models/vehicle.dart';
-import 'package:parkmate/app/data/models/vehicle_type.dart';
 import 'package:parkmate/app/data/repositories/parking_repository.dart';
-import 'package:parkmate/app/data/repositories/vehicle_repository.dart';
+import 'package:parkmate/app/modules/shell/controllers/shell_controller.dart';
 
 /// One past parking session, projected from a [ParkingSpot] (+ its
 /// vehicle) for display.
@@ -18,9 +14,6 @@ class HistorySession {
     required this.meta,
     required this.duration,
     required this.durationSub,
-    required this.kind,
-    required this.tag,
-    required this.hue,
     required this.savedAt,
   });
 
@@ -29,9 +22,6 @@ class HistorySession {
   final String meta;
   final String duration;
   final String durationSub;
-  final VehicleType kind;
-  final String tag;
-  final Color hue;
   final DateTime savedAt;
 }
 
@@ -53,15 +43,11 @@ class HistoryFilter {
 /// into searchable, filterable, date-grouped sessions.
 class HistoryController extends GetxController {
   final ParkingRepository _parking = Get.find();
-  final VehicleRepository _vehicles = Get.find();
 
   final String title = 'History';
 
   static const List<HistoryFilter> filters = [
     HistoryFilter('all', 'All'),
-    HistoryFilter('car', 'Cars'),
-    HistoryFilter('bike', 'Bikes'),
-    HistoryFilter('bicycle', 'Bicycles'),
     HistoryFilter('week', 'This week'),
   ];
 
@@ -76,35 +62,31 @@ class HistoryController extends GetxController {
   void onInit() {
     super.onInit();
     _load();
+
+    // The tab is kept alive in the shell's IndexedStack, so reload the
+    // history each time it is re-selected — newly saved or just-completed
+    // sessions then show up (and flip from "active" to "completed").
+    if (Get.isRegistered<ShellController>()) {
+      ever<int>(Get.find<ShellController>().currentIndex, (index) {
+        if (index == ShellController.history) _load();
+      });
+    }
   }
 
   void _load() {
     final spots = _parking.history().valueOrNull ?? const <ParkingSpot>[];
-    final vehicles = _vehicles.all().valueOrNull ?? const <Vehicle>[];
-    final byId = {for (final v in vehicles) v.id: v};
 
     _sessions.assignAll(spots.map((s) {
-      final v = byId[s.vehicleId];
-      final kind = v?.type ?? VehicleType.car;
       return HistorySession(
         group: dateGroup(s.savedAt),
         place: s.displayPlace,
         meta: s.displayDetail,
         duration: ageShort(s.savedAt),
         durationSub: s.isActive ? 'active' : 'completed',
-        kind: kind,
-        tag: v?.shortName ?? 'Vehicle',
-        hue: _hueFor(kind),
         savedAt: s.savedAt,
       );
     }));
   }
-
-  Color _hueFor(VehicleType type) => switch (type) {
-        VehicleType.car => AppColors.accent,
-        VehicleType.bike => AppColors.cyan,
-        VehicleType.bicycle => AppColors.accentLight,
-      };
 
   // ─────────────────────────── Summary ───────────────────────────
   String get summary {
@@ -118,13 +100,11 @@ class HistoryController extends GetxController {
     final q = query.value.trim().toLowerCase();
     final now = DateTime.now();
     return _sessions.where((s) {
-      if (f == 'week') {
-        if (now.difference(s.savedAt).inDays >= 7) return false;
-      } else if (f != 'all' && s.kind.name != f) {
+      if (f == 'week' && now.difference(s.savedAt).inDays >= 7) {
         return false;
       }
       if (q.isNotEmpty &&
-          !('${s.place} ${s.meta} ${s.tag}'.toLowerCase().contains(q))) {
+          !('${s.place} ${s.meta}'.toLowerCase().contains(q))) {
         return false;
       }
       return true;

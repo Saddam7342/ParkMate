@@ -2,6 +2,7 @@
 /// moment a second screen needs it.
 library;
 
+export 'active_parking_panel.dart';
 export 'animated_vehicle_illustration.dart';
 export 'bottom_navigation.dart';
 export 'distance_widget.dart';

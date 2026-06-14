@@ -57,7 +57,16 @@ class _HistorySearchBarState extends State<HistorySearchBar> {
               onChanged: widget.onChanged,
               cursorColor: AppColors.accent,
               style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w500),
-              decoration: InputDecoration.collapsed(
+              // The glass capsule is the field's frame. Override the
+              // global InputDecorationTheme's filled/outline borders
+              // (which `collapsed` leaves intact) so no inner box shows.
+              decoration: InputDecoration(
+                isCollapsed: true,
+                filled: false,
+                contentPadding: EdgeInsets.zero,
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
                 hintText: widget.hint,
                 hintStyle: AppTextStyles.body.copyWith(
                   fontWeight: FontWeight.w500,

@@ -22,7 +22,7 @@ class HistoryCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _Thumb(hue: session.hue),
+          const _Thumb(hue: AppColors.textLink),
           const SizedBox(width: AppSpacing.gridGap),
           Expanded(
             child: Column(
@@ -44,13 +44,7 @@ class HistoryCard extends StatelessWidget {
                       .copyWith(color: AppColors.textSecondary),
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                Row(
-                  children: [
-                    _Tag('${session.tag} · ${session.kind.label}', vehicle: true),
-                    const SizedBox(width: 6),
-                    _Tag(session.durationSub),
-                  ],
-                ),
+                _Tag(session.durationSub),
               ],
             ),
           ),
@@ -103,27 +97,24 @@ class _Thumb extends StatelessWidget {
 }
 
 class _Tag extends StatelessWidget {
-  const _Tag(this.label, {this.vehicle = false});
+  const _Tag(this.label);
 
   final String label;
-  final bool vehicle;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: vehicle ? AppColors.accent.withValues(alpha: 0.14) : AppColors.glass,
+        color: AppColors.glass,
         borderRadius: BorderRadius.circular(AppRadius.full),
-        border: Border.all(
-          color: vehicle ? AppColors.accentStroke : AppColors.stroke,
-        ),
+        border: Border.all(color: AppColors.stroke),
       ),
       child: Text(
         label,
         style: AppTextStyles.micro.copyWith(
           letterSpacing: 0,
-          color: vehicle ? AppColors.textLinkSoft : AppColors.textSecondary,
+          color: AppColors.textSecondary,
         ),
       ),
     );

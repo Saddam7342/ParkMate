@@ -57,8 +57,8 @@ class HomeView extends GetView<HomeController> {
             Obx(
               () => VehicleStatusCard(
                 status: controller.vehicleStatus,
-                vehicleName: controller.vehicleName,
-                location: controller.vehicleLocation,
+                title: controller.statusTitle,
+                location: controller.statusLocation,
                 savedAgo: controller.savedAgo,
                 onTap: controller.onVehicleCardPressed,
                 onFindTap: controller.onFindPressed,
@@ -67,13 +67,25 @@ class HomeView extends GetView<HomeController> {
           ),
           const SizedBox(height: AppSpacing.xl + 2),
 
-          // ── Signature park orb ──
+          // ── Signature park orb — replaced by the active-parking panel
+          //    (latest spot, distance, time + "Take Me Back") while a
+          //    spot is saved. ──
           _stagger(
             3,
-            ParkVehicleOrbButton(
-              label: controller.orbLabel,
-              hint: controller.orbHint,
-              onPressed: controller.onParkPressed,
+            Obx(
+              () => controller.hasParked
+                  ? ActiveParkingPanel(
+                      place: controller.parkedPlace,
+                      address: controller.parkedAddress,
+                      distanceLabel: controller.distanceLabel,
+                      savedAgo: controller.savedAgo,
+                      onTakeMeBack: controller.onFindPressed,
+                    )
+                  : ParkVehicleOrbButton(
+                      label: controller.orbLabel,
+                      hint: controller.orbHint,
+                      onPressed: controller.onParkPressed,
+                    ),
             ),
           ),
           const SizedBox(height: AppSpacing.lg),

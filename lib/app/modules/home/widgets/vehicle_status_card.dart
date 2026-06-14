@@ -15,7 +15,7 @@ class VehicleStatusCard extends StatelessWidget {
   const VehicleStatusCard({
     super.key,
     required this.status,
-    required this.vehicleName,
+    required this.title,
     required this.location,
     required this.savedAgo,
     this.onTap,
@@ -23,7 +23,7 @@ class VehicleStatusCard extends StatelessWidget {
   });
 
   final String status;
-  final String vehicleName;
+  final String title;
   final String location;
   final String savedAgo;
   final VoidCallback? onTap;
@@ -33,7 +33,7 @@ class VehicleStatusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return StatusCard(
       statusLabel: status,
-      title: vehicleName,
+      title: title,
       onTap: onTap,
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

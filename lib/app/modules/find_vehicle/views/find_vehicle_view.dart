@@ -29,19 +29,58 @@ class FindVehicleView extends GetView<FindVehicleController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SectionHeader(
-                  title: controller.title,
-                  subtitle: controller.subtitle,
-                  trailing: FloatingGlassButton.icon(
-                    onTap: controller.onBack,
-                    child: const Icon(Icons.chevron_left,
-                        size: 22, color: AppColors.textSecondary),
+                Obx(
+                  () => SectionHeader(
+                    title: controller.title,
+                    subtitle: controller.subtitle.value,
+                    trailing: FloatingGlassButton.icon(
+                      onTap: controller.onBack,
+                      child: const Icon(Icons.chevron_left,
+                          size: 22, color: AppColors.textSecondary),
+                    ),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.xs),
 
-                // ── Live compass + stats ──
-                FadeInAnimation(
+                // No active spot (e.g. the session was just completed) →
+                // a clear empty state instead of stale guidance.
+                Obx(
+                  () => controller.hasSpot
+                      ? _guidance(context)
+                      : _emptyState(),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _emptyState() {
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.xxl),
+      child: EmptyStateWidget(
+        icon: Icons.near_me_disabled,
+        title: 'No active parking',
+        message: "You haven't saved a parking spot yet. Tap the orb on "
+            'Home to drop a pin, then come back to navigate to it.',
+        action: PrimaryButton(
+          label: 'Back to Home',
+          icon: Icons.home_rounded,
+          expand: false,
+          onPressed: controller.onBack,
+        ),
+      ),
+    );
+  }
+
+  Widget _guidance(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // ── Live compass + stats ──
+        FadeInAnimation(
                   child: Obx(() {
                     final heading = controller.headingDeg.value;
                     final rel = controller.relativeBearingDeg;
@@ -113,11 +152,7 @@ class FindVehicleView extends GetView<FindVehicleController> {
                     ),
                   ),
                 ),
-              ],
-            ),
-          ),
-        ),
-      ),
+      ],
     );
   }
 }

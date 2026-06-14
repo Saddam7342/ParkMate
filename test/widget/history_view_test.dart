@@ -42,7 +42,7 @@ void main() {
     when(() => vehicleRepo.all()).thenReturn(const Result.ok([car, bike]));
     when(() => parkingRepo.history()).thenReturn(Result.ok([
       spot('s1', 'Centaurus Mall', 'c', now),
-      spot('s2', 'Safa Gold Mall', 'b', now.subtract(const Duration(days: 2))),
+      spot('s2', 'Safa Gold Mall', 'b', now.subtract(const Duration(days: 10))),
     ]));
     Get.put(HistoryController());
   });
@@ -57,21 +57,21 @@ void main() {
     expect(find.text('History'), findsOneWidget);
     expect(find.byType(TextField), findsOneWidget);
     expect(find.text('All'), findsOneWidget);
-    expect(find.text('Bikes'), findsOneWidget);
+    expect(find.text('This week'), findsOneWidget);
     expect(find.text('Centaurus Mall'), findsOneWidget);
     expect(find.text('Safa Gold Mall'), findsOneWidget);
   });
 
-  testWidgets('filter chip narrows the list to the vehicle kind',
+  testWidgets('the "This week" filter narrows the list by recency',
       (tester) async {
     await tester.pumpWidget(testApp(const HistoryView()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Bikes'));
+    await tester.tap(find.text('This week'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Centaurus Mall'), findsNothing); // car filtered out
-    expect(find.text('Safa Gold Mall'), findsOneWidget); // bike remains
+    expect(find.text('Centaurus Mall'), findsOneWidget); // today, kept
+    expect(find.text('Safa Gold Mall'), findsNothing); // 10 days ago, out
   });
 
   testWidgets('search filters and shows empty state when no match',

@@ -7,10 +7,7 @@ import 'package:get/get.dart';
 import 'package:parkmate/app/core/error/app_exception.dart';
 import 'package:parkmate/app/core/utils/formatters.dart';
 import 'package:parkmate/app/data/models/parking_spot.dart';
-import 'package:parkmate/app/data/models/vehicle.dart';
-import 'package:parkmate/app/data/models/vehicle_type.dart';
 import 'package:parkmate/app/data/repositories/parking_repository.dart';
-import 'package:parkmate/app/data/repositories/vehicle_repository.dart';
 import 'package:parkmate/app/data/services/compass_service.dart';
 import 'package:parkmate/app/data/services/location_service.dart';
 import 'package:parkmate/app/data/services/maps_service.dart';
@@ -26,7 +23,6 @@ import 'package:parkmate/app/modules/shell/controllers/shell_controller.dart';
 /// * [MapsService] hands off to an external maps app on request.
 class FindVehicleController extends GetxController {
   final ParkingRepository _parking = Get.find();
-  final VehicleRepository _vehicles = Get.find();
   final LocationService _location = Get.find();
   final CompassService _compass = Get.find();
   final MapsService _maps = Get.find();
@@ -35,8 +31,11 @@ class FindVehicleController extends GetxController {
 
   final Rxn<ParkingSpot> _spot = Rxn<ParkingSpot>();
 
-  /// Header subtitle (vehicle · place), set once when the spot loads.
-  String subtitle = '';
+  /// Whether there is an active spot to navigate back to.
+  bool get hasSpot => _spot.value != null;
+
+  /// Header subtitle (vehicle · place); refreshed whenever the spot loads.
+  final RxString subtitle = ''.obs;
 
   /// Device heading (degrees, magnetic north).
   final RxDouble headingDeg = 0.0.obs;
@@ -55,10 +54,17 @@ class FindVehicleController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    _spot.value = _parking.current().valueOrNull;
-    _subtitle();
     _startCompass();
-    _startLocation();
+    _loadSpot();
+
+    // The tab is kept alive in the shell's IndexedStack, so re-read the
+    // active spot every time Find is re-selected. This reflects a session
+    // completed elsewhere (the spot is gone) or a newly saved one.
+    if (Get.isRegistered<ShellController>()) {
+      ever<int>(Get.find<ShellController>().currentIndex, (index) {
+        if (index == ShellController.find) _loadSpot();
+      });
+    }
   }
 
   @override
@@ -68,21 +74,21 @@ class FindVehicleController extends GetxController {
     super.onClose();
   }
 
+  /// (Re)reads the active spot and restarts live location guidance.
+  void _loadSpot() {
+    _positionSub?.cancel();
+    _positionSub = null;
+    _spot.value = _parking.current().valueOrNull;
+    _hasFix.value = false;
+    distanceMeters.value = 0;
+    _subtitle();
+    _startLocation();
+  }
+
   void _subtitle() {
     final spot = _spot.value;
-    if (spot == null) {
-      subtitle = 'No vehicle saved yet';
-      return;
-    }
-    final vehicles = _vehicles.all().valueOrNull ?? const <Vehicle>[];
-    final v = vehicles.firstWhere(
-      (e) => e.id == spot.vehicleId,
-      orElse: () => vehicles.isEmpty
-          ? const Vehicle(
-              id: '', type: VehicleType.car, name: 'Your vehicle', plate: '')
-          : vehicles.first,
-    );
-    subtitle = '${v.name} · ${spot.displayPlace}';
+    subtitle.value =
+        spot == null ? 'No active parking spot' : spot.displayPlace;
   }
 
   // ─────────────────────────── Compass ───────────────────────────

@@ -10,9 +10,8 @@ class ShellController extends GetxController {
   static const int home = 0;
   static const int find = 1;
   static const int history = 2;
-  static const int vehicles = 3;
-  static const int profile = 4;
-  static const int tabCount = 5;
+  static const int profile = 3;
+  static const int tabCount = 4;
 
   final RxInt currentIndex = home.obs;
   final Set<int> _visited = {home};

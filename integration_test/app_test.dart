@@ -35,9 +35,9 @@ void main() {
   // 2. FIND VEHICLE FLOW
   //    Saved → "Take Me Back" → Find → compass + live distance render →
   //    "Google Maps" opens the external app.
-  // 3. VEHICLE MANAGEMENT FLOW
-  //    Garage → "Add a vehicle" → pick type, enter name/plate → Save →
-  //    card appears and persists.
+  // 3. (REMOVED) VEHICLE MANAGEMENT FLOW — the Garage tab and vehicle
+  //    type/name management are unwired from the UI for now. The module
+  //    (lib/app/modules/vehicles) is kept parked for easy reinstatement.
   // 4. HISTORY FLOW
   //    Save two spots → History lists both, grouped by date; search/filter
   //    narrow the list.
