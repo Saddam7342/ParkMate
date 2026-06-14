@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="ParkMate beacon">
+  <defs>
+    <linearGradient id="pm-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5E96FF"/>
+      <stop offset="1" stop-color="#3F7BF0"/>
+    </linearGradient>
+    <linearGradient id="pm-cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00F5FF"/>
+      <stop offset="1" stop-color="#2FC6E8"/>
+    </linearGradient>
+    <radialGradient id="pm-node" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#9EFBFF"/>
+      <stop offset="1" stop-color="#00F5FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(-8 60 60)">
+    <path d="M29.36 34.29 A40 40 0 0 1 99.39 66.95" fill="none" stroke="url(#pm-blue)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M90.64 85.71 A40 40 0 0 1 20.61 53.05" fill="none" stroke="url(#pm-cyan)" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="99.39" cy="66.95" r="5.5" fill="#CFE6FF"/>
+    <circle cx="20.61" cy="53.05" r="5.5" fill="#BFFBFF"/>
+    <circle cx="60" cy="60" r="13" fill="url(#pm-node)"/>
+    <circle cx="60" cy="60" r="4.5" fill="#FFFFFF"/>
+  </g>
+</svg>

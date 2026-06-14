@@ -22,7 +22,11 @@ class EmptyHistoryState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return EmptyStateWidget(
-      icon: searching ? Icons.search_off_rounded : Icons.wrong_location_outlined,
+      // A search miss keeps the glyph; a truly empty history shows the
+      // resting Beacon mascot — present, just waiting for a first spot.
+      icon: searching ? Icons.search_off_rounded : null,
+      illustration:
+          searching ? null : const Beacon(mood: BeaconMood.resting),
       title: title,
       message: message,
       padding: const EdgeInsets.fromLTRB(

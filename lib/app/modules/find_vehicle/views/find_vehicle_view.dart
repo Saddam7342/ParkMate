@@ -61,7 +61,7 @@ class FindVehicleView extends GetView<FindVehicleController> {
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.xxl),
       child: EmptyStateWidget(
-        icon: Icons.near_me_disabled,
+        illustration: const Beacon(size: 108, mood: BeaconMood.resting),
         title: 'No active parking',
         message: "You haven't saved a parking spot yet. Tap the orb on "
             'Home to drop a pin, then come back to navigate to it.',

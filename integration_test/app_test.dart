@@ -15,12 +15,17 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   group('App boot', () {
-    testWidgets('launches to the Home screen', (tester) async {
+    testWidgets('first launch plays the splash then shows onboarding',
+        (tester) async {
       await app.main();
-      await tester.pump(const Duration(seconds: 1));
-      await tester.pump(const Duration(seconds: 1));
+      // Splash runs ~2.6s; drive past it with fixed pumps (ambient loops
+      // never settle, so pumpAndSettle would time out).
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
 
-      expect(find.text("I've Parked"), findsOneWidget);
+      // Onboarding screen one + its CTA.
+      expect(find.text('Continue'), findsOneWidget);
     });
   });
 

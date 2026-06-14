@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="ParkMate app icon">
+  <defs>
+    <radialGradient id="ic-bg" cx="0.68" cy="0.06" r="1.05">
+      <stop offset="0" stop-color="#2A4FB8"/>
+      <stop offset="0.4" stop-color="#1C2E78"/>
+      <stop offset="1" stop-color="#0A0F1D"/>
+    </radialGradient>
+    <linearGradient id="ic-sheen" x1="0" y1="0" x2="0.65" y2="0.72">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="0.62" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ic-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5E96FF"/>
+      <stop offset="1" stop-color="#3F7BF0"/>
+    </linearGradient>
+    <linearGradient id="ic-cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00F5FF"/>
+      <stop offset="1" stop-color="#2FC6E8"/>
+    </linearGradient>
+    <radialGradient id="ic-node" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#9EFBFF"/>
+      <stop offset="1" stop-color="#00F5FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#ic-bg)"/>
+  <rect width="1024" height="1024" fill="url(#ic-sheen)"/>
+  <g transform="translate(512 512) scale(6.2) translate(-60 -60)">
+    <g transform="rotate(-8 60 60)">
+      <path d="M29.36 34.29 A40 40 0 0 1 99.39 66.95" fill="none" stroke="url(#ic-blue)" stroke-width="9.5" stroke-linecap="round"/>
+      <path d="M90.64 85.71 A40 40 0 0 1 20.61 53.05" fill="none" stroke="url(#ic-cyan)" stroke-width="9.5" stroke-linecap="round"/>
+      <circle cx="99.39" cy="66.95" r="5.8" fill="#DCEBFF"/>
+      <circle cx="20.61" cy="53.05" r="5.8" fill="#CFFEFF"/>
+      <circle cx="60" cy="60" r="15" fill="url(#ic-node)"/>
+      <circle cx="60" cy="60" r="5" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>

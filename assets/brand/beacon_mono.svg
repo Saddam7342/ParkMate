@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="ParkMate beacon">
+  <g transform="rotate(-8 60 60)" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round">
+    <path d="M29.36 34.29 A40 40 0 0 1 99.39 66.95"/>
+    <path d="M90.64 85.71 A40 40 0 0 1 20.61 53.05"/>
+  </g>
+  <circle cx="60" cy="60" r="6" fill="currentColor"/>
+</svg>

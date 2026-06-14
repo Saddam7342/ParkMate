@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="300" height="80" role="img" aria-label="ParkMate">
+  <text x="0" y="58" font-size="60" font-weight="800" letter-spacing="-2"
+        font-family="-apple-system, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <tspan fill="#F4F7FF">Park</tspan><tspan fill="#8DB4FF">Mate</tspan>
+  </text>
+</svg>

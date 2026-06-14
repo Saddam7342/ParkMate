@@ -14,6 +14,12 @@ class SettingsRepository {
   static const _kReminderLead = 'pref_reminder_lead';
   static const _kDefaultNavigation = 'pref_default_nav';
   static const _kUnits = 'pref_units';
+  static const _kOnboarded = 'pref_onboarded';
+
+  /// Whether first-launch onboarding has been completed.
+  bool get onboarded =>
+      _storage.readSetting<bool>(_kOnboarded, fallback: false) ?? false;
+  set onboarded(bool v) => _storage.writeSetting(_kOnboarded, v);
 
   bool get expiryReminders =>
       _storage.readSetting<bool>(_kExpiryReminders, fallback: true) ?? true;

@@ -14,11 +14,16 @@ abstract final class AppRoutes {
   static const String profile = '/profile';
 
   // ───────────────────────── Full-screen flows ────────────────────
+  /// Animated brand splash — the app's entry route.
+  static const String splash = '/splash';
+
+  /// First-launch storytelling onboarding.
+  static const String onboarding = '/onboarding';
+
   /// Confirmation screen after the orb saves a spot.
   static const String parkingSaved = '/parking-saved';
 
   // Future flows reserve their names here (scales to 50+ screens):
-  // static const String onboarding = '/onboarding';
   // static const String parkingDetail = '/parking-detail';
   // static const String addVehicle = '/add-vehicle';
   // static const String arNavigation = '/ar-navigation';

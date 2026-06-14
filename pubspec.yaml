@@ -46,5 +46,32 @@ dev_dependencies:
   flutter_lints: ^4.0.0
   mocktail: ^1.0.4
 
+  # Brand asset generation (icons + native splash)
+  flutter_launcher_icons: ^0.14.0
+  flutter_native_splash: ^2.4.0
+
 flutter:
   uses-material-design: true
+  assets:
+    - assets/brand/
+
+# Launcher icon — regenerate the source PNGs with
+# `flutter test tool/gen_app_icon.dart`, then `dart run flutter_launcher_icons`.
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/brand/app_icon_master.png"
+  min_sdk_android: 21
+  remove_alpha_ios: true
+  background_color_ios: "#0B1020"
+  adaptive_icon_background: "#0B1020"
+  adaptive_icon_foreground: "assets/brand/app_icon_foreground.png"
+
+# Native cold-start splash (kills the white flash before the Flutter splash).
+# Regenerate with `dart run flutter_native_splash:create`.
+flutter_native_splash:
+  color: "#0B1020"
+  image: assets/brand/app_icon_foreground.png
+  android_12:
+    color: "#0B1020"
+    image: assets/brand/app_icon_foreground.png

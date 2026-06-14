@@ -6,6 +6,9 @@
 /// ```
 library;
 
+// Brand
+export 'brand/brand.dart';
+
 // Buttons
 export 'buttons/floating_glass_button.dart';
 export 'buttons/glowing_orb_button.dart';
