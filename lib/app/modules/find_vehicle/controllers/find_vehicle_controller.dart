@@ -11,6 +11,7 @@ import 'package:parkmate/app/data/repositories/parking_repository.dart';
 import 'package:parkmate/app/data/services/compass_service.dart';
 import 'package:parkmate/app/data/services/location_service.dart';
 import 'package:parkmate/app/data/services/maps_service.dart';
+import 'package:parkmate/app/data/services/notification_service.dart';
 import 'package:parkmate/app/modules/find_vehicle/widgets/found_vehicle_dialog.dart';
 import 'package:parkmate/app/modules/shell/controllers/shell_controller.dart';
 
@@ -26,6 +27,7 @@ class FindVehicleController extends GetxController {
   final LocationService _location = Get.find();
   final CompassService _compass = Get.find();
   final MapsService _maps = Get.find();
+  final NotificationService _notifications = Get.find();
 
   final String title = 'Find my vehicle';
 
@@ -166,6 +168,7 @@ class FindVehicleController extends GetxController {
     final result = await _parking.complete(spot);
     result.when(
       ok: (_) {
+        _notifications.cancelActiveParking();
         _snack('Parking session completed.');
         _goHome();
       },

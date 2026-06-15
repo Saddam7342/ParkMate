@@ -13,8 +13,19 @@ class ShellController extends GetxController {
   static const int profile = 3;
   static const int tabCount = 4;
 
-  final RxInt currentIndex = home.obs;
-  final Set<int> _visited = {home};
+  /// Tab to open on the next shell construction. Consumed once (reset to
+  /// [home] in [onInit]); used by notification deep-links to land the
+  /// user on Find / Home after a cold launch.
+  static int initialTab = home;
+
+  final RxInt currentIndex = initialTab.obs;
+  final Set<int> _visited = {initialTab};
+
+  @override
+  void onInit() {
+    super.onInit();
+    initialTab = home; // single-use; normal relaunches start on Home
+  }
 
   bool isVisited(int index) => _visited.contains(index);
 

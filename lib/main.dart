@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import 'app/bindings/initial_binding.dart';
 import 'app/core/animation/app_transitions.dart';
+import 'app/core/notifications/notification_router.dart';
 import 'app/core/theme/app_theme.dart';
 import 'app/data/services/notification_service.dart';
 import 'app/data/services/storage_service.dart';
@@ -20,6 +21,9 @@ Future<void> main() async {
     await NotificationService().init(),
     permanent: true,
   );
+
+  // Route notification taps/actions through the app layer.
+  NotificationService.onAction = onNotificationAction;
 
   runApp(const ParkMateApp());
 }

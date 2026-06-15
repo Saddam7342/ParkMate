@@ -245,6 +245,7 @@ class HomeController extends GetxController {
           _loadRecent();
           await _refreshDistance();
           await _scheduleReminder(saved);
+          await _notifications.showActiveParking(location: saved.displayLocation);
           await Get.toNamed<void>(AppRoutes.parkingSaved);
           _load(); // refresh on return
         },

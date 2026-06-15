@@ -68,7 +68,19 @@ void main() {
       _paintBeacon(c, s, 660); // padded for the adaptive-icon safe zone
     });
 
+    // Colourful two-tone mark for the notification largeIcon (Android).
+    await _writePng(
+      'android/app/src/main/res/drawable/notification_beacon.png',
+      256,
+      (c, s) => _paintBeacon(c, s, 232),
+    );
+
     expect(File('assets/brand/app_icon_master.png').existsSync(), isTrue);
     expect(File('assets/brand/app_icon_foreground.png').existsSync(), isTrue);
+    expect(
+      File('android/app/src/main/res/drawable/notification_beacon.png')
+          .existsSync(),
+      isTrue,
+    );
   });
 }
