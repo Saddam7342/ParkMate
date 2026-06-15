@@ -47,9 +47,11 @@ void main() {
   //    Save two spots → History lists both, grouped by date; search/filter
   //    narrow the list.
   // 5. NOTIFICATION FLOW
-  //    Save with a meter → expiry reminder is scheduled; Profile toggle
-  //    requests permission and persists.
-  // 6. SETTINGS FLOW
-  //    Profile → toggle reminders / change lead time / units → values
-  //    persist across restart.
+  //    Save → ongoing active-parking notification appears with the parked
+  //    location and the "Take me to the car" / "I've found it" actions;
+  //    cleared on completion.
+  //
+  // (REMOVED for the MVP-without-profile branch) Profile tab, AR
+  // navigation and user name/avatar. Settings keep their defaults
+  // (SettingsRepository); these flows live on the full-featured branch.
 }

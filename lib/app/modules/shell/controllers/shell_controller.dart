@@ -10,8 +10,7 @@ class ShellController extends GetxController {
   static const int home = 0;
   static const int find = 1;
   static const int history = 2;
-  static const int profile = 3;
-  static const int tabCount = 4;
+  static const int tabCount = 3;
 
   /// Tab to open on the next shell construction. Consumed once (reset to
   /// [home] in [onInit]); used by notification deep-links to land the

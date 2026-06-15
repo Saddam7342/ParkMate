@@ -44,9 +44,6 @@ class HomeView extends GetView<HomeController> {
             GreetingSection(
               date: controller.greetingDate,
               greeting: controller.greetingWord,
-              name: controller.greetingName,
-              initial: controller.userInitial,
-              onAvatarTap: controller.onAvatarPressed,
             ),
           ),
           const SizedBox(height: AppSpacing.md),

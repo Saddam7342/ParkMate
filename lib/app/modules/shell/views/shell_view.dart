@@ -6,10 +6,9 @@ import 'package:parkmate/app/widgets/widgets.dart';
 import '../../find_vehicle/views/find_vehicle_view.dart';
 import '../../history/views/history_view.dart';
 import '../../home/views/home_view.dart';
-import '../../profile/views/profile_view.dart';
 import '../controllers/shell_controller.dart';
 
-/// The app shell — hosts the four tabs in a lazily-built [IndexedStack]
+/// The app shell — hosts the three tabs in a lazily-built [IndexedStack]
 /// with a single persistent [GlassBottomNavigation] floating over them.
 ///
 /// The nav bar stays visible across all tabs, the active tab updates
@@ -23,8 +22,6 @@ class ShellView extends GetView<ShellController> {
     GlassNavItem(
         icon: Icons.explore_outlined, activeIcon: Icons.explore, label: 'Find'),
     GlassNavItem(icon: Icons.history, label: 'History'),
-    GlassNavItem(
-        icon: Icons.person_outline, activeIcon: Icons.person, label: 'Profile'),
   ];
 
   @override
@@ -64,7 +61,6 @@ class ShellView extends GetView<ShellController> {
         ShellController.home => const HomeView(),
         ShellController.find => const FindVehicleView(),
         ShellController.history => const HistoryView(),
-        ShellController.profile => const ProfileView(),
         _ => const SizedBox.shrink(),
       };
 }

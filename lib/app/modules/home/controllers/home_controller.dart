@@ -37,10 +37,6 @@ class HomeController extends GetxController {
   static const Duration _defaultMeter = Duration(hours: 2);
 
   // ─────────────────────────── Greeting ──────────────────────────
-  // NOTE: user identity has no backing auth/profile service — these are
-  // placeholders (see hardcoded-values report).
-  final String greetingName = 'Saddam';
-  final String userInitial = 'S';
   late final String greetingWord;
   late final String greetingDate;
 
@@ -74,7 +70,7 @@ class HomeController extends GetxController {
     _ticker = Timer.periodic(const Duration(seconds: 20), (_) => tick.value++);
 
     // Refresh whenever the Home tab is re-selected (e.g. after a session
-    // is completed on Find, or a vehicle is added in Garage).
+    // is completed on the Find tab).
     if (Get.isRegistered<ShellController>()) {
       ever<int>(Get.find<ShellController>().currentIndex, (index) {
         if (index == ShellController.home) reload();
@@ -278,8 +274,6 @@ class HomeController extends GetxController {
       Get.find<ShellController>().changeTab(index);
     }
   }
-
-  void onAvatarPressed() => _goTab(ShellController.profile);
 
   void onFindPressed() => _goTab(ShellController.find);
 

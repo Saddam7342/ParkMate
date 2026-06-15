@@ -10,7 +10,7 @@ void main() {
     expect(controller.currentIndex.value, ShellController.home);
     expect(controller.isVisited(ShellController.home), isTrue);
     expect(controller.isVisited(ShellController.find), isFalse);
-    expect(controller.isVisited(ShellController.profile), isFalse);
+    expect(controller.isVisited(ShellController.history), isFalse);
   });
 
   test('changeTab switches index and marks the tab visited (lazy)', () {

@@ -10,8 +10,6 @@ abstract final class AppRoutes {
   static const String home = '/home';
   static const String findVehicle = '/find-vehicle';
   static const String history = '/history';
-  static const String vehicles = '/vehicles';
-  static const String profile = '/profile';
 
   // ───────────────────────── Full-screen flows ────────────────────
   /// Animated brand splash — the app's entry route.

@@ -2,7 +2,6 @@
 /// second screen needs it.
 library;
 
-export 'ar_navigation_button.dart';
 export 'compass_widget.dart';
 export 'found_vehicle_dialog.dart';
 export 'direction_arrow.dart';

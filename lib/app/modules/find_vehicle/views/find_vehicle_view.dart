@@ -125,11 +125,6 @@ class FindVehicleView extends GetView<FindVehicleController> {
                 // ── Actions ──
                 SlideUpAnimation(
                   delay: const Duration(milliseconds: 200),
-                  child: ARNavigationButton(onPressed: controller.onStartAr),
-                ),
-                const SizedBox(height: AppSpacing.ctaGap),
-                SlideUpAnimation(
-                  delay: const Duration(milliseconds: 280),
                   child: NavigationOptionsCard(onSelected: controller.onMapOption),
                 ),
                 const SizedBox(height: AppSpacing.md),

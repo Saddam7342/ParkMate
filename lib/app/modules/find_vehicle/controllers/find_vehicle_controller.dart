@@ -152,8 +152,6 @@ class FindVehicleController extends GetxController {
   // ───────────────────────── Actions ─────────────────────────────
   void onBack() => _goHome();
 
-  void onStartAr() => _snack('AR navigation is coming soon.');
-
   /// "I Found My Vehicle" — confirm, then complete the active session so
   /// Home returns to its non-parked state. The spot remains in history.
   Future<void> onFound() async {
