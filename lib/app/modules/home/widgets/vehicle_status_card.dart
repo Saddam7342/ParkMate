@@ -66,7 +66,6 @@ class VehicleStatusCard extends StatelessWidget {
                     color: AppColors.textSecondary,
                   ),
                 ),
-                const TextSpan(text: ' ago'),
               ],
             ),
           ),
