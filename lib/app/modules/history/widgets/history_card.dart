@@ -86,7 +86,7 @@ class _Thumb extends StatelessWidget {
         gradient: const RadialGradient(
           center: Alignment(0.0, -0.5),
           radius: 1.0,
-          colors: [Color(0xFF27355E), Color(0xFF101729)],
+          colors: [Color(0xFF3A3D28), Color(0xFF1A1B12)],
         ),
       ),
       child: Center(

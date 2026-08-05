@@ -197,7 +197,7 @@ class _GlowingOrbButtonState extends State<GlowingOrbButton>
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: widget.gradient,
-        border: Border.all(color: const Color(0x73AACDFF)),
+        border: Border.all(color: const Color(0x73CBD6A0)),
         boxShadow: widget.glow,
       ),
       child: Column(

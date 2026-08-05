@@ -97,7 +97,7 @@ class _RecentRow extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: AppGradients.accentTile,
                 borderRadius: BorderRadius.circular(AppRadius.xs),
-                border: Border.all(color: const Color(0x404F8CFF)),
+                border: Border.all(color: const Color(0x408A9A5B)),
               ),
               child: const Icon(Icons.location_on,
                   size: 17, color: AppColors.textLink),

@@ -146,7 +146,7 @@ class _SplashPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.5
-          ..color = const Color(0xFF00F5FF).withValues(alpha: op),
+          ..color = const Color(0xFFE0A94F).withValues(alpha: op),
       );
     }
     BeaconPainter(sweep: sweep, nodeScale: nodeScale).paint(canvas, size);

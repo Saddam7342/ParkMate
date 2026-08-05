@@ -52,37 +52,37 @@ abstract final class AppGradients {
     stops: [0.0, 0.7, 1.0],
   );
 
-  /// The park orb body (150deg, luminous blue → deep navy-blue)
+  /// The park orb body (150deg, luminous olive → deep olive)
   static const LinearGradient orb = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [
-      Color(0xD95E96FF), // accentLight 85%
-      Color(0xE62F56D2),
-      Color(0xF21C2E78),
+      Color(0xD99DAD6B), // accentLight 85%
+      Color(0xE66E7D45),
+      Color(0xF23A4522),
     ],
     stops: [0.0, 0.6, 1.0],
   );
 
-  /// Active chip / selected state wash
+  /// Active chip / selected state wash (olive → amber)
   static const LinearGradient chipActive = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0x524F8CFF), Color(0x2900F5FF)],
+    colors: [Color(0x528A9A5B), Color(0x29E0A94F)],
   );
 
-  /// Cyan-tinted icon tiles (nav-card turn, find accents)
+  /// Amber-tinted icon tiles (nav-card turn, find accents)
   static const LinearGradient cyanTile = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0x3800F5FF), Color(0x294F8CFF)],
+    colors: [Color(0x38E0A94F), Color(0x298A9A5B)],
   );
 
-  /// Blue-tinted icon tiles (location pins, vehicle art frame)
+  /// Olive-tinted icon tiles (location pins, vehicle art frame)
   static const LinearGradient accentTile = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0x404F8CFF), Color(0x1A00F5FF)],
+    colors: [Color(0x408A9A5B), Color(0x1AE0A94F)],
   );
 
   /// Toggle switch track when on (blue → teal)
@@ -96,7 +96,7 @@ abstract final class AppGradients {
   static const LinearGradient cardSheen = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0x1FFFFFFF), Color(0x05FFFFFF), Color(0x00FFFFFF)],
+    colors: [Color(0x1FFFFBF0), Color(0x05FFFBF0), Color(0x00FFFBF0)],
     stops: [0.0, 0.28, 0.55],
   );
 }

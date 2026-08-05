@@ -177,15 +177,15 @@ class _TravelingMascotState extends State<_TravelingMascot>
         final distress = (1 - p).clamp(0.0, 1.0); // red on page one
 
         final arcA = <Color>[
-          Color.lerp(const Color(0xFF5E96FF), const Color(0xFFFF5C7A), distress)!,
-          Color.lerp(const Color(0xFF3F7BF0), const Color(0xFFE24B6E), distress)!,
+          Color.lerp(const Color(0xFF9DAD6B), const Color(0xFFC75D4A), distress)!,
+          Color.lerp(const Color(0xFF6E7D45), const Color(0xFFB04A38), distress)!,
         ];
         final arcB = <Color>[
-          Color.lerp(const Color(0xFF00F5FF), const Color(0xFFFF8FA8), distress)!,
-          Color.lerp(const Color(0xFF2FC6E8), const Color(0xFFE24B6E), distress)!,
+          Color.lerp(const Color(0xFFE0A94F), const Color(0xFFE08974), distress)!,
+          Color.lerp(const Color(0xFFD79A46), const Color(0xFFB04A38), distress)!,
         ];
         final node =
-            Color.lerp(const Color(0xFF00F5FF), const Color(0xFFFF5C7A), distress)!;
+            Color.lerp(const Color(0xFFE0A94F), const Color(0xFFC75D4A), distress)!;
 
         final ax = _stops(p, [0.0, 0.0, 0.42]);
         final ay = _stops(p, [-0.16, -0.22, -0.42]);

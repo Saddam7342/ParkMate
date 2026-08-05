@@ -37,7 +37,7 @@ class AnimatedVehicleIllustration extends StatelessWidget {
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
-                    colors: [Color(0x4D00F5FF), Color(0x0000F5FF)],
+                    colors: [Color(0x4DE0A94F), Color(0x00E0A94F)],
                   ),
                 ),
               ),
@@ -126,7 +126,7 @@ class _CarPainter extends CustomPainter {
       ..shader = const LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [Color(0xE6CFE6FF), Color(0x595E96FF)],
+        colors: [Color(0xE6F0EBDA), Color(0x596E7D45)],
       ).createShader(const Rect.fromLTWH(96, 52, 128, 24));
     canvas.drawPath(glass, fill);
 
@@ -139,7 +139,7 @@ class _CarPainter extends CustomPainter {
   }
 
   void _paintLights(Canvas canvas) {
-    final head = Paint()..color = const Color(0xD9CFE6FF);
+    final head = Paint()..color = const Color(0xD9F0EBDA);
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         const Rect.fromLTWH(36, 92, 26, 7),
@@ -147,7 +147,7 @@ class _CarPainter extends CustomPainter {
       ),
       head,
     );
-    final tail = Paint()..color = const Color(0xBFFF8FA8);
+    final tail = Paint()..color = const Color(0xBFE08974);
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         const Rect.fromLTWH(258, 92, 30, 7),
@@ -181,7 +181,7 @@ class _CarPainter extends CustomPainter {
     const rect = Rect.fromLTWH(40, 135, 240, 2.5);
     final paint = Paint()
       ..shader = const LinearGradient(
-        colors: [Color(0x0000F5FF), AppColors.cyan, Color(0x0000F5FF)],
+        colors: [Color(0x00E0A94F), AppColors.cyan, Color(0x00E0A94F)],
         stops: [0.0, 0.5, 1.0],
       ).createShader(rect);
     canvas.drawRRect(

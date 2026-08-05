@@ -38,7 +38,7 @@ class NotificationService extends GetxService {
   static const String _activeChannelId = 'parking_active';
   static const String _activeChannelName = 'Active parking';
   static const String _activeCategory = 'pm_active_parking';
-  static const Color _accent = Color(0xFF4F8CFF);
+  static const Color _accent = Color(0xFF8A9A5B);
 
   /// Action ids shared with the app-layer router.
   static const String actionTakeMeBack = 'pm_take_me_back';

@@ -27,7 +27,7 @@ class VehicleDetailsModal extends StatefulWidget {
       VehicleDetailsModal(onSave: onSave),
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      barrierColor: const Color(0x8C050812),
+      barrierColor: const Color(0x8C0F0C04),
     );
   }
 

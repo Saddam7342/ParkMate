@@ -116,7 +116,7 @@ class _DialPainter extends CustomPainter {
           Paint()
             ..style = PaintingStyle.stroke
             ..color = const Color(0x24FFFFFF))
-      ..drawCircle(_c, 124, Paint()..color = const Color(0x73101729))
+      ..drawCircle(_c, 124, Paint()..color = const Color(0x731A1B12))
       ..drawCircle(
           _c,
           124,

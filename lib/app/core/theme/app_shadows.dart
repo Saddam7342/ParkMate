@@ -9,10 +9,10 @@ import 'app_colors.dart';
 /// filters lives here too so glass stays consistent everywhere.
 abstract final class AppShadows {
   // ───────────────────────── Structural depth ────────────────────
-  /// --shadow-soft · default card depth
+  /// --shadow-soft · default card depth (warm near-black)
   static const List<BoxShadow> soft = [
     BoxShadow(
-      color: Color(0xA6020617), // rgba(2,6,23,.65)
+      color: Color(0xA6141005), // rgba(20,16,5,.65)
       offset: Offset(0, 18),
       blurRadius: 50,
       spreadRadius: -12,
@@ -22,7 +22,7 @@ abstract final class AppShadows {
   /// --shadow-deep · sheets, nav bar, toasts, dialogs
   static const List<BoxShadow> deep = [
     BoxShadow(
-      color: Color(0xD9020617), // rgba(2,6,23,.85)
+      color: Color(0xD9141005), // rgba(20,16,5,.85)
       offset: Offset(0, 30),
       blurRadius: 80,
       spreadRadius: -18,
@@ -30,10 +30,12 @@ abstract final class AppShadows {
   ];
 
   // ───────────────────────── Brand glows ─────────────────────────
-  /// Primary button halo
+  // Glow is deliberately restrained in the Olive theme — warm amber,
+  // lower opacity than the original neon set.
+  /// Primary button halo (warm amber, reduced)
   static const List<BoxShadow> accentGlow = [
     BoxShadow(
-      color: Color(0x8C4F8CFF), // accent 55%
+      color: Color(0x59E0A94F), // amber 35%
       offset: Offset(0, 14),
       blurRadius: 34,
       spreadRadius: -8,
@@ -43,23 +45,23 @@ abstract final class AppShadows {
   /// Small accent halo (avatar, play button, chips in "on" state)
   static const List<BoxShadow> accentGlowSm = [
     BoxShadow(
-      color: Color(0x804F8CFF), // accent 50%
+      color: Color(0x40E0A94F), // amber 25%
       offset: Offset(0, 10),
       blurRadius: 24,
       spreadRadius: -6,
     ),
   ];
 
-  /// The park orb — layered blue depth + cyan aura
+  /// The park orb — layered olive depth + warm amber aura
   static const List<BoxShadow> orb = [
     BoxShadow(
-      color: Color(0x993F7BF0),
+      color: Color(0x996E7D45),
       offset: Offset(0, 26),
       blurRadius: 60,
       spreadRadius: -12,
     ),
     BoxShadow(
-      color: Color(0x5200F5FF),
+      color: Color(0x59E0A94F),
       blurRadius: 60,
       spreadRadius: -8,
     ),

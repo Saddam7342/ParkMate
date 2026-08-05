@@ -110,7 +110,7 @@ class _ArtTile extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: AppGradients.accentTile,
         borderRadius: BorderRadius.circular(AppRadius.md - 4),
-        border: Border.all(color: const Color(0x384F8CFF)),
+        border: Border.all(color: const Color(0x388A9A5B)),
       ),
       child: Icon(type.icon, size: 30, color: type.color),
     );

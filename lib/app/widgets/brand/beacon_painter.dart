@@ -44,10 +44,10 @@ class BeaconPainter extends CustomPainter {
   final List<Color>? arcB;
   final Color? node;
 
-  static const _blue = <Color>[Color(0xFF5E96FF), Color(0xFF3F7BF0)];
-  static const _cyan = <Color>[Color(0xFF00F5FF), Color(0xFF2FC6E8)];
-  static const _green = <Color>[Color(0xFF00E676), Color(0xFF7CFFB2)];
-  static const _slate = <Color>[Color(0xFF3A4768), Color(0xFF56688F)];
+  static const _blue = <Color>[Color(0xFF9DAD6B), Color(0xFF6E7D45)];
+  static const _cyan = <Color>[Color(0xFFE0A94F), Color(0xFFD79A46)];
+  static const _green = <Color>[Color(0xFF8FBF4F), Color(0xFFB8E084)];
+  static const _slate = <Color>[Color(0xFF4A4D3A), Color(0xFF6B6E52)];
 
   List<Color> get _a =>
       arcA ??
@@ -68,9 +68,9 @@ class BeaconPainter extends CustomPainter {
   Color get _node =>
       node ??
       switch (mood) {
-        BeaconMood.found => const Color(0xFF7CFFB2),
-        BeaconMood.resting => const Color(0xFF56688F),
-        _ => const Color(0xFF00F5FF),
+        BeaconMood.found => const Color(0xFFB8E084),
+        BeaconMood.resting => const Color(0xFF6B6E52),
+        _ => const Color(0xFFE0A94F),
       };
 
   @override
@@ -84,8 +84,8 @@ class BeaconPainter extends CustomPainter {
     canvas.translate(c.dx, c.dy);
     canvas.rotate(-0.14 + spin); // base −8° orbital tilt + live spin
     canvas.translate(-c.dx, -c.dy);
-    _arc(canvas, rect, c, r, sw, -140, _a, const Color(0xFFCFE6FF));
-    _arc(canvas, rect, c, r, sw, 40, _b, const Color(0xFFBFFBFF));
+    _arc(canvas, rect, c, r, sw, -140, _a, const Color(0xFFF0EBDA));
+    _arc(canvas, rect, c, r, sw, 40, _b, const Color(0xFFF5E9C8));
     canvas.restore();
 
     final ns = nodeScale.clamp(0.0, 1.6);
