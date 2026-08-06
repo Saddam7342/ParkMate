@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import 'package:parkmate/app/widgets/widgets.dart';
@@ -7,6 +8,7 @@ import '../../find_vehicle/views/find_vehicle_view.dart';
 import '../../history/views/history_view.dart';
 import '../../home/views/home_view.dart';
 import '../controllers/shell_controller.dart';
+import '../widgets/exit_confirm_sheet.dart';
 
 /// The app shell — hosts the three tabs in a lazily-built [IndexedStack]
 /// with a single persistent [GlassBottomNavigation] floating over them.
@@ -26,6 +28,27 @@ class ShellView extends GetView<ShellController> {
 
   @override
   Widget build(BuildContext context) {
+    // Intercept the system back gesture/button: from a secondary tab, jump
+    // back to Home; from Home, confirm before leaving the app.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) => _handleBack(didPop),
+      child: _scaffold(),
+    );
+  }
+
+  Future<void> _handleBack(bool didPop) async {
+    if (didPop) return;
+    if (controller.currentIndex.value != ShellController.home) {
+      controller.changeTab(ShellController.home);
+      return;
+    }
+    if (await ExitConfirmSheet.show()) {
+      await SystemNavigator.pop();
+    }
+  }
+
+  Widget _scaffold() {
     return Scaffold(
       body: Obx(() {
         final index = controller.currentIndex.value;

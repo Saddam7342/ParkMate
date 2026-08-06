@@ -87,7 +87,7 @@ class HomeView extends GetView<HomeController> {
           ),
           const SizedBox(height: AppSpacing.lg),
 
-          // ── Distance + timer (asymmetric 1.18 : 0.95) ──
+          // ── Distance ──
           _stagger(4, Obx(_widgetRow)),
           const SizedBox(height: AppSpacing.md + 2),
 
@@ -108,29 +108,12 @@ class HomeView extends GetView<HomeController> {
   }
 
   Widget _widgetRow() {
-    // Equal width (1:1 flex), equal height (stretch + IntrinsicHeight),
-    // perfectly aligned — symmetric across screen sizes.
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: DistanceWidget(
-              meters: controller.distanceMeters,
-              caption: controller.distanceCaption,
-              onTap: controller.onFindPressed,
-            ),
-          ),
-          const SizedBox(width: AppSpacing.gridGap),
-          Expanded(
-            child: ParkingTimerWidget(
-              progress: controller.timerProgress,
-              timeLabel: controller.timerLabel,
-              caption: controller.timerCaption,
-            ),
-          ),
-        ],
-      ),
+    // The parking-meter timer used to sit beside this; it was removed from
+    // Home as noise, so the distance card now spans the full width.
+    return DistanceWidget(
+      meters: controller.distanceMeters,
+      caption: controller.distanceCaption,
+      onTap: controller.onFindPressed,
     );
   }
 

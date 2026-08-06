@@ -1,18 +1,17 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'package:parkmate/app/core/animation/animations.dart';
-import 'package:parkmate/app/core/theme/app_theme.dart';
 
-/// The car illustration in the vehicle status card (`.car-stage`):
-/// a side-profile vehicle that gently floats above a pulsing cyan
-/// ground glow and a luminous cyan baseline.
+/// The car illustration in the vehicle status card (`.car-stage`): a
+/// sleek, side-profile crossover that gently floats above a soft amber
+/// ground glow.
 ///
-/// The vehicle is reproduced faithfully from the design's SVG paths
-/// (320×140 viewBox) via [_CarPainter], so no asset/SVG dependency is
-/// needed. Motion respects reduced-motion through the shared
-/// animation primitives.
+/// Painted with [CarPainter] (no asset/SVG dependency). Motion respects
+/// reduced-motion through the shared animation primitives.
 class AnimatedVehicleIllustration extends StatelessWidget {
-  const AnimatedVehicleIllustration({super.key, this.height = 124});
+  const AnimatedVehicleIllustration({super.key, this.height = 128});
 
   final double height;
 
@@ -26,18 +25,18 @@ class AnimatedVehicleIllustration extends StatelessWidget {
         children: [
           // Soft pulsing ground glow beneath the car.
           Positioned(
-            bottom: 6,
+            bottom: 4,
             child: PulseAnimation(
               maxScale: 1.1,
-              minOpacity: 0.65,
+              minOpacity: 0.6,
               duration: AppAnimations.glowPulse,
               child: Container(
-                width: 240,
-                height: 26,
+                width: 250,
+                height: 24,
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
-                    colors: [Color(0x4DE0A94F), Color(0x00E0A94F)],
+                    colors: [Color(0x40E0A94F), Color(0x00E0A94F)],
                   ),
                 ),
               ),
@@ -47,9 +46,9 @@ class AnimatedVehicleIllustration extends StatelessWidget {
           FloatAnimation(
             amplitude: 4,
             child: SizedBox(
-              width: 300,
+              width: 306,
               height: height,
-              child: CustomPaint(painter: _CarPainter()),
+              child: CustomPaint(painter: CarPainter()),
             ),
           ),
         ],
@@ -58,138 +57,243 @@ class AnimatedVehicleIllustration extends StatelessWidget {
   }
 }
 
-/// Paints the side-profile car using the approved design's SVG paths,
-/// scaled from its 320×140 viewBox to fit the canvas width.
-class _CarPainter extends CustomPainter {
+/// Paints a modern crossover in side profile, scaled from a 320×150
+/// design space to fit the canvas width.
+class CarPainter extends CustomPainter {
   static const double _vbW = 320;
-  static const double _vbH = 140;
+  static const double _vbH = 150;
+
+  // Wheel geometry (design space).
+  static const double _frontCx = 86;
+  static const double _rearCx = 236;
+  static const double _wheelCy = 116;
+  static const double _wheelR = 21;
 
   @override
   void paint(Canvas canvas, Size size) {
     final scale = size.width / _vbW;
     canvas.save();
-    // Bottom-align the 320×140 artwork within the canvas.
     canvas.translate(0, size.height - _vbH * scale);
     canvas.scale(scale);
 
-    _paintBody(canvas);
-    _paintGlass(canvas);
-    _paintLights(canvas);
-    _paintWheels(canvas);
-    _paintGroundLine(canvas);
+    _groundShadow(canvas);
+    _body(canvas);
+    _rocker(canvas);
+    _glass(canvas);
+    _accentLine(canvas);
+    _lights(canvas);
+    _wheel(canvas, _frontCx);
+    _wheel(canvas, _rearCx);
 
     canvas.restore();
   }
 
-  void _paintBody(Canvas canvas) {
-    final body = Path()
-      ..moveTo(30, 102)
-      ..cubicTo(40, 74, 70, 56, 122, 50)
-      ..cubicTo(168, 45, 210, 49, 244, 61)
-      ..cubicTo(272, 71, 290, 84, 296, 98)
-      ..lineTo(297, 104)
-      ..cubicTo(297, 111, 290, 116, 281, 116)
-      ..lineTo(46, 116)
-      ..cubicTo(34, 116, 27, 110, 30, 102)
-      ..close();
+  // ── The body silhouette ──
+  Path _bodyPath() => Path()
+    ..moveTo(20, 110)
+    ..cubicTo(20, 92, 26, 84, 44, 79)
+    ..cubicTo(58, 75, 70, 74, 86, 72)
+    ..cubicTo(96, 64, 106, 55, 122, 49)
+    ..cubicTo(140, 43, 168, 41, 196, 42)
+    ..cubicTo(220, 43, 236, 47, 250, 56)
+    ..cubicTo(264, 64, 276, 72, 292, 78)
+    ..cubicTo(304, 82, 306, 92, 305, 106)
+    ..lineTo(305, 110)
+    ..cubicTo(305, 115, 300, 118, 292, 118)
+    ..lineTo(33, 118)
+    ..cubicTo(25, 118, 20, 115, 20, 110)
+    ..close();
 
-    final fill = Paint()
-      ..shader = const LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          AppColors.accentBright,
-          AppColors.accent,
-          AppColors.accentDarkest,
-        ],
-        stops: [0.0, 0.55, 1.0],
-      ).createShader(const Rect.fromLTWH(30, 50, 267, 66));
-    canvas.drawPath(body, fill);
-
-    final stroke = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5
-      ..color = const Color(0x40FFFFFF);
-    canvas.drawPath(body, stroke);
+  void _body(Canvas canvas) {
+    final body = _bodyPath();
+    // Glossy olive paintwork: bright top → mid → deep bottom.
+    canvas.drawPath(
+      body,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFBBC98A), Color(0xFF8A9A5B), Color(0xFF56683A)],
+          stops: [0.0, 0.5, 1.0],
+        ).createShader(const Rect.fromLTWH(20, 41, 286, 77)),
+    );
+    // Top sheen — a soft highlight running along the roof/hood.
+    canvas.drawPath(
+      body,
+      Paint()
+        ..blendMode = BlendMode.plus
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0x33FFFFFF), Color(0x00FFFFFF)],
+          stops: [0.0, 0.35],
+        ).createShader(const Rect.fromLTWH(20, 41, 286, 50)),
+    );
+    // Crisp outline.
+    canvas.drawPath(
+      body,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..color = const Color(0x593A4522),
+    );
   }
 
-  void _paintGlass(Canvas canvas) {
+  // ── Darker sill / rocker panel to ground the car ──
+  void _rocker(Canvas canvas) {
+    canvas.save();
+    canvas.clipPath(_bodyPath());
+    canvas.drawRRect(
+      RRect.fromLTRBR(24, 105, 302, 120, const Radius.circular(6)),
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0x004A5530), Color(0xCC33401F)],
+        ).createShader(const Rect.fromLTWH(24, 100, 278, 20)),
+    );
+    canvas.restore();
+  }
+
+  // ── Greenhouse (tinted glass) ──
+  void _glass(Canvas canvas) {
     final glass = Path()
-      ..moveTo(96, 62)
-      ..cubicTo(120, 54, 158, 52, 190, 58)
-      ..cubicTo(204, 61, 216, 66, 224, 73)
-      ..lineTo(210, 76)
-      ..cubicTo(180, 70, 140, 69, 112, 74)
+      ..moveTo(99, 69)
+      ..cubicTo(108, 59, 118, 53, 131, 51)
+      ..lineTo(195, 50)
+      ..cubicTo(214, 51, 227, 54, 238, 61)
+      ..lineTo(233, 67)
+      ..cubicTo(210, 61, 140, 61, 110, 67)
       ..close();
+    canvas.drawPath(
+      glass,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF272C1C), Color(0xFF10120A)],
+        ).createShader(const Rect.fromLTWH(99, 50, 139, 20)),
+    );
+    // Reflection streak across the glass.
+    final streak = Path()
+      ..moveTo(120, 56)
+      ..lineTo(140, 55)
+      ..lineTo(126, 66)
+      ..lineTo(112, 66)
+      ..close();
+    canvas.drawPath(streak, Paint()..color = const Color(0x24FFFFFF));
+    // B-pillar.
+    canvas.drawLine(
+      const Offset(171, 51),
+      const Offset(170, 65),
+      Paint()
+        ..strokeWidth = 2
+        ..color = const Color(0x4610120A),
+    );
+  }
 
-    final fill = Paint()
-      ..shader = const LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [Color(0xE6F0EBDA), Color(0x596E7D45)],
-      ).createShader(const Rect.fromLTWH(96, 52, 128, 24));
-    canvas.drawPath(glass, fill);
+  // ── Character line down the flank ──
+  void _accentLine(Canvas canvas) {
+    final line = Path()
+      ..moveTo(40, 93)
+      ..cubicTo(120, 88, 210, 88, 294, 92);
+    canvas.drawPath(
+      line,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.3
+        ..color = const Color(0x4DE0A94F),
+    );
+  }
 
-    // B-pillar highlight.
-    final pillar = Paint()
+  // ── Head- and tail-lights ──
+  void _lights(Canvas canvas) {
+    // Headlight (front, warm cream).
+    canvas.drawRRect(
+      RRect.fromLTRBAndCorners(
+        22, 85, 40, 92,
+        topLeft: const Radius.circular(4),
+        bottomLeft: const Radius.circular(4),
+      ),
+      Paint()..color = const Color(0xF2F4F1E6),
+    );
+    // Taillight (rear, amber LED bar).
+    canvas.drawRRect(
+      RRect.fromLTRBAndCorners(
+        290, 84, 304, 94,
+        topRight: const Radius.circular(4),
+        bottomRight: const Radius.circular(4),
+      ),
+      Paint()..color = const Color(0xF2E0A94F),
+    );
+  }
+
+  // ── Alloy wheel: arch + tyre + spoked rim + hub ──
+  void _wheel(Canvas canvas, double cx) {
+    final center = Offset(cx, _wheelCy);
+    // Wheel arch (dark well behind the tyre).
+    canvas.drawCircle(
+        center, _wheelR + 3, Paint()..color = const Color(0xFF141509));
+    // Tyre.
+    canvas.drawCircle(
+        center, _wheelR, Paint()..color = const Color(0xFF1B1C12));
+    canvas.drawCircle(
+      center,
+      _wheelR,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4
+        ..color = const Color(0x22FFFFFF),
+    );
+    // Rim.
+    final rimRect = Rect.fromCircle(center: center, radius: 10);
+    canvas.drawCircle(
+      center,
+      10,
+      Paint()
+        ..shader = const RadialGradient(
+          center: Alignment(-0.3, -0.4),
+          colors: [Color(0xFFB4C285), Color(0xFF6E7D45)],
+        ).createShader(rimRect),
+    );
+    // Spokes.
+    final spoke = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5
-      ..color = const Color(0x66FFFFFF);
-    canvas.drawLine(const Offset(163, 56), const Offset(165, 75), pillar);
-  }
-
-  void _paintLights(Canvas canvas) {
-    final head = Paint()..color = const Color(0xD9F0EBDA);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        const Rect.fromLTWH(36, 92, 26, 7),
-        const Radius.circular(3.5),
-      ),
-      head,
-    );
-    final tail = Paint()..color = const Color(0xBFE08974);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        const Rect.fromLTWH(258, 92, 30, 7),
-        const Radius.circular(3.5),
-      ),
-      tail,
-    );
-  }
-
-  void _paintWheels(Canvas canvas) {
-    void wheel(double cx) {
-      final tyre = Paint()..color = AppColors.bg0;
-      canvas.drawCircle(Offset(cx, 116), 19, tyre);
-      final rim = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2
-        ..color = const Color(0x4DFFFFFF);
-      canvas.drawCircle(Offset(cx, 116), 19, rim);
-      final hub = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.5
-        ..color = AppColors.accentLight;
-      canvas.drawCircle(Offset(cx, 116), 9, hub);
+      ..strokeCap = StrokeCap.round
+      ..color = const Color(0x66F4F1E6);
+    for (var i = 0; i < 6; i++) {
+      final a = i * math.pi / 3;
+      canvas.drawLine(
+        center + Offset(math.cos(a) * 3.5, math.sin(a) * 3.5),
+        center + Offset(math.cos(a) * 8.5, math.sin(a) * 8.5),
+        spoke,
+      );
     }
-
-    wheel(95);
-    wheel(232);
+    // Hub.
+    canvas.drawCircle(center, 3.2, Paint()..color = const Color(0xFFF4F1E6));
+    // Rim edge.
+    canvas.drawCircle(
+      center,
+      10,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = const Color(0x40F4F1E6),
+    );
   }
 
-  void _paintGroundLine(Canvas canvas) {
-    const rect = Rect.fromLTWH(40, 135, 240, 2.5);
-    final paint = Paint()
-      ..shader = const LinearGradient(
-        colors: [Color(0x00E0A94F), AppColors.cyan, Color(0x00E0A94F)],
-        stops: [0.0, 0.5, 1.0],
-      ).createShader(rect);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rect, const Radius.circular(1.25)),
-      paint,
+  void _groundShadow(Canvas canvas) {
+    canvas.drawOval(
+      const Rect.fromLTWH(46, 132, 234, 14),
+      Paint()
+        ..shader = const RadialGradient(
+          colors: [Color(0x59000000), Color(0x00000000)],
+        ).createShader(const Rect.fromLTWH(46, 132, 234, 14))
+        ..style = PaintingStyle.fill,
     );
   }
 
   @override
-  bool shouldRepaint(_CarPainter oldDelegate) => false;
+  bool shouldRepaint(CarPainter oldDelegate) => false;
 }
