@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 
+import '../core/demo/demo_mode.dart';
 import '../data/repositories/parking_repository.dart';
 import '../data/repositories/settings_repository.dart';
 import '../data/repositories/vehicle_repository.dart';
@@ -29,8 +30,16 @@ class InitialBinding extends Bindings {
     // ── Stateless / sync services ──
     Get.put<HapticService>(HapticService(), permanent: true);
     Get.put<PermissionService>(PermissionService(), permanent: true);
-    Get.put<LocationService>(LocationService(), permanent: true);
-    Get.put<CompassService>(CompassService(), permanent: true);
+    // In demo/screenshot mode, swap in stubbed location + compass so the UI
+    // renders a fixed, fictional position instead of the real device GPS.
+    Get.put<LocationService>(
+      kDemoMode ? DemoLocationService() : LocationService(),
+      permanent: true,
+    );
+    Get.put<CompassService>(
+      kDemoMode ? DemoCompassService() : CompassService(),
+      permanent: true,
+    );
     Get.put<GeocodingService>(GeocodingService(), permanent: true);
     Get.put<MapsService>(MapsService(), permanent: true);
 
